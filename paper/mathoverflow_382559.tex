@@ -1,0 +1,726 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+\raggedbottom
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\ub}{\_\penalty\exhyphenpenalty}
+
+\title[Order-Two Morita Classes Without Connected Reversions]{Order-Two Morita Classes Without Connected Anti-Automorphic Representatives in Braided Fusion Categories}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 16H05, 18M20; Secondary 18M15, 20C25}
+\keywords{Braided fusion category, Morita equivalence, Azumaya algebra object, Brauer--Picard and Picard groups, braided opposite algebra, projective representation, twisted Frobenius--Schur indicator, Drinfeld center, finite Heisenberg group, Clifford superalgebra}
+
+\begin{document}
+
+\begin{abstract}
+We resolve in the affirmative a question concerning order-two Morita equivalence classes of algebra objects in braided fusion categories over the complex numbers: there exists a braided fusion category $\mathcal{B}$ and a connected, separable, Azumaya algebra object $X$ in $\mathcal{B}$ of exact Morita order two ($X \otimes X \sim_{\mathrm{M}} \mathbf{1}$ and $X \not\sim_{\mathrm{M}} \mathbf{1}$) such that no algebra object $Y \sim_{\mathrm{M}} X$, separable or not, is simultaneously connected and isomorphic to its braided opposite $Y^{\mathrm{op}}$. We construct both a symmetric realization of rank $20$ in $\mathcal{B} = \mathrm{Rep}_{\mathbb{C}}(K_{32})$, where $K_{32} = (\mathbb{Z}/4\mathbb{Z})^2 \rtimes_{\omega} (\mathbb{Z}/2\mathbb{Z})$ is the order-$32$ central quotient of the mod-$4$ Heisenberg group, and a nondegenerate non-symmetric (modular) realization of rank $352$ in the Drinfeld center $\mathcal{Z}(\mathrm{Vec}_{K_{32}})$, where no connected $Y \sim_{\mathrm{M}} X$ is isomorphic either to $Y^{\mathrm{op}}$ or to its reverse-braided opposite $Y^{\mathrm{rev\text{-}op}}$. In both realizations the minimum unit multiplicity $\dim_{\mathbb{C}} \mathrm{Hom}_{\mathcal{B}}(\mathbf{1}, Z)$ among anti-automorphic representatives $Z \sim_{\mathrm{M}} X$ is equal to $2$, attained by a separable representative. The mechanism is a general central-commutator obstruction derived from a twisted Frobenius--Schur dichotomy characterizing connected anti-automorphic representatives of $[{\mathrm{End}}_{\mathbb{C}}(R)]$ in $\mathrm{Rep}_{\mathbb{C}}(G)$ for any normalized $\{\pm 1\}$-valued $2$-cocycle $\beta$. We further construct an order-$512$ two-mode Heisenberg quotient $K_{512}$ obstructing every flux-sector centralizer in $\mathcal{Z}(\mathrm{Vec}_{K_{512}})$ simultaneously, establish an infinite parity dichotomy across the Heisenberg family $K(k)$ of order $4k^3$ ($k \ge 1$, obstructed for all even $k$ and unobstructed for all odd $k$), prove that group order $32$ is strictly minimal among all finite groups $G$ and all two-torsion classes in $H^2(G, \mathbb{C}^{\times})$, and prove automatic anti-automorphicity for all finite abelian groups, for all pointed connected algebras inducing involutive orthogonal reflections in nondegenerate pointed braided fusion categories, and for the nontrivial order-two Clifford class in $\mathrm{sVec}_{\mathbb{C}}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem and main resolution}
+
+Let $\mathcal{B}$ be a braided fusion category over $\mathbb{C}$ with monoidal product $\otimes$, monoidal unit $\mathbf{1}$, associator $\alpha$, and braiding $c_{U,V} : U \otimes V \xrightarrow{\sim} V \otimes U$ \cite{DGNO10,EGNO15}. An associative unital algebra object $(A, m_A, u_A)$ in $\mathcal{B}$ is called \emph{connected} (or \emph{haploid}) if its unit multiplicity $\mu(A) := \dim_{\mathbb{C}} \mathrm{Hom}_{\mathcal{B}}(\mathbf{1}, A)$ equals $1$, and admits two canonical braided opposite algebras on the same underlying object $A$: the \emph{braided opposite} $A^{\mathrm{op}} = (A, m_A \circ c_{A,A}, u_A)$ and the \emph{reverse-braided opposite} $A^{\mathrm{rev\text{-}op}} = (A, m_A \circ c_{A,A}^{-1}, u_A)$, which coincide whenever $\mathcal{B}$ is symmetric ($c_{V,U} \circ c_{U,V} = \mathrm{id}_{U \otimes V}$). Two algebra objects $A, C \in \mathrm{Alg}(\mathcal{B})$ are \emph{Morita equivalent}, written $A \sim_{\mathrm{M}} C$, if their categories of right module objects $\mathrm{Mod}_{\mathcal{B}}(A)$ and $\mathrm{Mod}_{\mathcal{B}}(C)$ are equivalent as left $\mathcal{B}$-module categories \cite{Ost03a,Ost03b}. The braiding equips $\mathrm{Alg}(\mathcal{B})$ with the braided tensor product $A \otimes_{\mathcal{B}} C$ (with multiplication $(m_A \otimes m_C) \circ (\mathrm{id}_A \otimes c_{C,A} \otimes \mathrm{id}_C)$ up to associators), descending to an associative unital monoid structure on Morita equivalence classes with identity $[\mathbf{1}]$; its group of invertible separable classes contains the categorical Brauer group $\mathrm{Br}(\mathcal{B})$ of Azumaya algebra objects \cite{VOZ98}, which embeds into the Picard group $\mathrm{Pic}(\mathcal{B})$ of invertible $\mathcal{B}$-module categories \cite{DN13,ENO10}. In particular, an Azumaya algebra $A$ satisfies $[A]^{-1} = [A^{\mathrm{op}}] = [A^{\mathrm{rev\text{-}op}}]$, so $[A]$ has order $2$ in the Morita monoid if and only if $A \not\sim_{\mathrm{M}} \mathbf{1}$ and $A \sim_{\mathrm{M}} A^{\mathrm{op}}$.
+
+On January 29, 2021 (revised January 30, 2021), Theo Johnson-Freyd posed MathOverflow question 382559 \cite{JF21}, titled ``\emph{Can a braided fusion category have an order-2 Morita equivalence class which cannot be simultaneously connected and isomorphic to its opposite?}''. Recall that in any braided fusion category, every Morita class represented by a separable algebra contains a connected separable representative (namely the internal endomorphism algebra $\underline{\mathrm{End}}(M)$ of any simple module object $M$ \cite{EGNO15,Ost03b}), and every order-$2$ Azumaya class $[X]$ also contains a separable representative isomorphic to its opposite (for instance the internal endomorphism algebra $\underline{\mathrm{End}}(M \oplus M')$ pairing a simple module $M$ with its dual-transported partner $M'$, which has unit multiplicity $2$ when $M \not\cong M'$). Theo Johnson-Freyd noted in \cite{JF21} that in the familiar example $\mathcal{B} = \mathrm{sVec}_{\mathbb{C}}$ the unique nontrivial Morita class is represented by the first Clifford superalgebra $\mathrm{Cliff}_1$, which has order $2$, is connected, and is simultaneously isomorphic to $\mathrm{Cliff}_1^{\mathrm{op}}$, and asked whether an order-$2$ Morita class $[X]$ ($X \otimes_{\mathcal{B}} X \sim_{\mathrm{M}} \mathbf{1}$, $X \not\sim_{\mathrm{M}} \mathbf{1}$) in some braided fusion category $\mathcal{B}$ can fail to contain any algebra object $Y \sim_{\mathrm{M}} X$ that is both connected and isomorphic to $Y^{\mathrm{op}}$ (allowing either symmetric or nondegenerate $\mathcal{B}$).
+
+In the clarifying comments on \cite{JF21}, Noah Snyder (January 31, 2021) reformulated the problem in terms of an order-$2$ element $\mathcal{M} \in \mathrm{Pic}(\mathcal{B})$ having no self-dual simple object and pointed out the subtlety that the identification of $\mathcal{M}$ with its dual $\mathcal{M}^{\mathrm{op}}$ is well defined only up to tensoring by an invertible object of $\mathcal{B}$; Theo Johnson-Freyd (February 1, 2021) confirmed that the question asks for an order-$2$ invertible $\mathcal{B}$-module category $\mathcal{M}$ such that under \emph{every} identification $\mathcal{M} \simeq \mathcal{M}^{\mathrm{op}}$, every simple object of $\mathcal{M}$ fails to be fixed. Indeed, if $M \in \mathrm{Mod}_{\mathcal{B}}(X)$ is simple, then $Y = \underline{\mathrm{End}}_{\mathcal{B}}(M)$ is connected and Morita equivalent to $X$, while an algebra isomorphism $Y \cong Y^{\mathrm{op}}$ translates to an equivalence $\mathrm{Mod}_{\mathcal{B}}(X) \simeq \mathrm{Mod}_{\mathcal{B}}(X^{\mathrm{op}})$ preserving the distinguished simple object corresponding to $M$. Thus varying over all connected $Y \sim_{\mathrm{M}} X$ automatically quantifies over all simple objects of $\mathcal{M}$ and all choices of duality identification simultaneously.
+
+The main result of this paper answers the question of \cite{JF21} affirmatively in both the symmetric (Tannakian) and the nondegenerate non-symmetric (modular) regimes, with sharp unit-multiplicity and group-order bounds, and without imposing separability on candidate representatives $Y \sim_{\mathrm{M}} X$.
+
+\begin{theorem}[Symmetric and modular order-two Morita classes without connected anti-automorphic representatives]\label{the:1.1}
+Let $K_{32} = (\mathbb{Z}/4\mathbb{Z})^2 \times (\mathbb{Z}/2\mathbb{Z})$ be the finite group of order $32$ with multiplication
+\[
+(a_1, b_1, d_1) \cdot (a_2, b_2, d_2) = (a_1 + a_2,\; b_1 + b_2,\; d_1 + d_2 + \overline{a_1 b_2}),
+\]
+where $\overline{a_1 b_2} \in \mathbb{Z}/2\mathbb{Z}$ denotes the residue modulo $2$ of the product of standard representatives in $\{0, 1, 2, 3\}$, and let $\beta_2 : K_{32} \times K_{32} \to \{+1, -1\} \subset \mathbb{C}^{\times}$ be the normalized $2$-cocycle
+\[
+\beta_2\bigl((a_1, b_1, d_1), (a_2, b_2, d_2)\bigr) = \begin{cases} +1 & \text{if } (\widetilde{d}_1 + \widetilde{d}_2 + \widetilde{a}_1 \widetilde{b}_2) \bmod 4 \in \{0, 1\}, \\ -1 & \text{if } (\widetilde{d}_1 + \widetilde{d}_2 + \widetilde{a}_1 \widetilde{b}_2) \bmod 4 \in \{2, 3\}, \end{cases}
+\]
+where $\widetilde{x}$ denotes the least nonnegative integer representative. Let $R_+$ be the four-dimensional irreducible $\beta_2$-projective Schr\"odinger representation of $K_{32}$ on $\mathbb{C}^{\mathbb{Z}/4\mathbb{Z}}$,
+\[
+\bigl(R_+(a, b, d) f\bigr)(x) = i^{\widetilde{d} + \widetilde{b}\,\widetilde{x}}\, f(x + a) \qquad (x \in \mathbb{Z}/4\mathbb{Z}).
+\]
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \textup{(\emph{Symmetric Tannakian realization}.)} In $\mathcal{B}_1 = \mathrm{Rep}_{\mathbb{C}}(K_{32})$, which is a symmetric braided fusion category of rank $20$ (and Frobenius--Perron dimension $32$), the conjugation algebra $X_1 = \mathrm{End}_{\mathbb{C}}(R_+) \cong M_4(\mathbb{C})$ is connected, separable, and Azumaya, and has exact Morita order $2$ ($X_1 \otimes_{\mathcal{B}_1} X_1 \sim_{\mathrm{M}} \mathbf{1}$ and $X_1 \not\sim_{\mathrm{M}} \mathbf{1}$). No algebra object $Y \in \mathrm{Alg}(\mathcal{B}_1)$ with $X_1 \sim_{\mathrm{M}} Y$ satisfies both $\mu(Y) = 1$ and $Y \cong Y^{\mathrm{op}}$. Moreover, there exists a separable algebra object $Z_1 \sim_{\mathrm{M}} X_1$ (namely $\mathrm{End}_{\mathbb{C}}(R_+ \oplus R_-)$, where $R_-$ is the conjugate Schr\"odinger representation) satisfying $Z_1 \cong Z_1^{\mathrm{op}}$ and $\mu(Z_1) = 2$, and every $Y \sim_{\mathrm{M}} X_1$ with $Y \cong Y^{\mathrm{op}}$ satisfies $\mu(Y) \ge 2$.
+\item \textup{(\emph{Modular Drinfeld-center realization}.)} In $\mathcal{B}_2 = \mathcal{Z}(\mathrm{Vec}_{K_{32}})$, identified with the braided fusion category of finite-dimensional complex $K_{32}$-Yetter--Drinfeld modules, which is nondegenerate, non-symmetric, and of rank $352$ (and Frobenius--Perron dimension $1024$), the algebra $X_2 = \mathrm{End}_{\mathbb{C}}(R_+)$ concentrated in trivial $K_{32}$-degree is connected, separable, and Azumaya, and has exact Morita order $2$. No algebra object $Y \in \mathrm{Alg}(\mathcal{B}_2)$ with $X_2 \sim_{\mathrm{M}} Y$ is simultaneously connected and isomorphic to either $Y^{\mathrm{op}}$ or $Y^{\mathrm{rev\text{-}op}}$. Moreover, $Z_2 = \mathrm{End}_{\mathbb{C}}(R_+ \oplus R_-)$ (in trivial degree) is separable, satisfies $X_2 \sim_{\mathrm{M}} Z_2$, $Z_2 \cong Z_2^{\mathrm{op}}$, $Z_2 \cong Z_2^{\mathrm{rev\text{-}op}}$, and $\mu(Z_2) = 2$, and every $Y \sim_{\mathrm{M}} X_2$ isomorphic to $Y^{\mathrm{op}}$ or $Y^{\mathrm{rev\text{-}op}}$ satisfies $\mu(Y) \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+The heart of the obstruction is transparent once the module category is identified explicitly. The central involution $c = (0, 0, 1) \in K_{32}$ satisfies both $c = [(1, 0, 0), (0, 1, 0)] \in [K_{32}, K_{32}]$ and $\beta_2(c, c) = -1$. In any irreducible $\beta_2$-projective representation $S$ of $K_{32}$, Schur's lemma gives $S(c) = \lambda\,\mathrm{id}_S$ with $\lambda^2 = \beta_2(c, c) = -1$, so $\lambda \in \{+i, -i\}$ (in fact $R_+$ has $\lambda = +i$ and $R_-$ has $\lambda = -i$, and since $4^2 + 4^2 = 32 = |K_{32}|$ these are the unique irreducible $\beta_2$-representations up to isomorphism). By Ostrik's classification and categorical Yoneda reconstruction, every algebra $Y \sim_{\mathrm{M}} X_1$ in $\mathrm{Rep}_{\mathbb{C}}(K_{32})$ is isomorphic to $\mathrm{End}_{\mathbb{C}}(S)$ for a nonzero $\beta_2$-representation $S$, with $\mu(Y) = \dim_{\mathbb{C}} \mathrm{End}_{K_{32},\beta_2}(S)$, so $Y$ is connected precisely when $S$ is irreducible. By Skolem--Noether, any $K_{32}$-equivariant unital anti-automorphism $\psi$ of $\mathrm{End}_{\mathbb{C}}(S)$ has the form $\psi(f) = \Phi^{-1} \circ f^{\mathsf{t}} \circ \Phi$ for a linear isomorphism $\Phi : S \xrightarrow{\sim} S^*$ satisfying $\Phi \circ S(g) = \chi(g)\,(S(g^{-1}))^{\mathsf{t}} \circ \Phi$ for a one-dimensional character $\chi \in \mathrm{Hom}(K_{32}, \mathbb{C}^{\times})$. Evaluating at $g = c$ and using $S(c^{-1}) = S(c) = \lambda\,\mathrm{id}_S$ yields $\lambda = \chi(c)\lambda$ only after recalling the cocycle inversion factor $S(c)^{-1} = \beta_2(c, c)^{-1} S(c) = -S(c)$, which actually produces
+\[
+\lambda\,\Phi = \chi(c)\,\beta_2(c, c)\,\lambda\,\Phi = -\chi(c)\,\lambda\,\Phi,
+\]
+forcing $\chi(c) = -1$. Since $c \in [K_{32}, K_{32}]$, every homomorphism $\chi : K_{32} \to \mathbb{C}^{\times}$ satisfies $\chi(c) = 1$, a contradiction. For $\mathcal{Z}(\mathrm{Vec}_{K_{32}})$, the simple right $X_2$-modules are irreducible $(K_{32}, \beta_2)$-graded projective representations (equivalently pairs consisting of a conjugacy class $\mathcal{O} \subset K_{32}$ and an irreducible $\beta_2|_{C_{K_{32}}(g)}$-representation for $g \in \mathcal{O}$ \cite{Dav10,Ost03a}); even on flux sectors where $c \notin [C_{K_{32}}(g), C_{K_{32}}(g)]$, the full connected algebra $Y = \underline{\mathrm{End}}(S)$ still has its $K_{32}$-grading concentrated on elements centralizing $c$, and Skolem--Noether applied to the underlying global $K_{32}$-action again forces a global character $\chi \in \mathrm{Hom}(K_{32}, \mathbb{C}^{\times})$ with $\chi(c) = -1$.
+
+\subsection{Related literature and conceptual context}
+
+Our results sit at the intersection of three strands of literature.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \emph{Azumaya algebras in braided tensor categories and reversions.} The Brauer group $\mathrm{Br}(\mathcal{B})$ of Azumaya algebra objects in a braided monoidal category was introduced by Van Oystaeyen and Zhang \cite{VOZ98}, generalizing the graded Brauer--Wall group $\mathrm{BW}(\mathbb{C}) \cong \mathbb{Z}/2\mathbb{Z}$ of $\mathrm{sVec}_{\mathbb{C}}$ \cite{Wal64}. For braided fusion categories, Morita equivalence classes of separable algebras correspond to semisimple module categories via Ostrik's internal-Hom construction \cite{Ost03a,Ost03b}, while invertible classes organize into the Brauer--Picard and Picard groups of Etingof, Nikshych, and Ostrik \cite{ENO10} and Davydov and Nikshych \cite{DN13}, and push forward to the Witt group of nondegenerate braided fusion categories of Davydov, M\"uger, Nikshych, and Ostrik \cite{DMNO13} (see also \cite{DGNO10,EGNO15}). In $\mathrm{Rep}_{\mathbb{C}}(G)$ for a finite group $G$, exact module categories are classified by pairs $(H, [\beta])$ with $H \le G$ and $[\beta] \in H^2(H, \mathbb{C}^{\times})$ \cite{Ost03b}, and the Azumaya subgroup $\mathrm{Br}(\mathrm{Rep}_{\mathbb{C}}(G))$ corresponds to $H = G$, giving a canonical isomorphism $\mathrm{Br}(\mathrm{Rep}_{\mathbb{C}}(G)) \cong H^2(G, \mathbb{C}^{\times})$ carrying $[{\mathrm{End}}_{\mathbb{C}}(R)]$ to $[\beta]$ \cite{Dav10,DN13}. Anti-automorphisms (reversions) of Frobenius and Azumaya algebras in braided tensor categories were studied in unoriented two-dimensional conformal field theory by Fuchs, Runkel, and Schweigert \cite{FRS07}, where Jandl structures require an algebra isomorphism $A \cong A^{\mathrm{op}}$ (or $A \cong A^{\mathrm{rev\text{-}op}}$). In $\mathrm{Rep}_{\mathbb{C}}(G)$, the invertible objects are the one-dimensional characters $\mathrm{Hom}(G, \mathbb{C}^{\times})$ and every simple object of the module category of finite-dimensional $\beta$-projective representations yields a connected Azumaya representative; Theorem 1.1 exhibits an order-$2$ class in $\mathrm{Br}_2(\mathrm{Rep}_{\mathbb{C}}(K_{32})) \subset \mathrm{Pic}(\mathrm{Rep}_{\mathbb{C}}(K_{32}))$ for which no connected representative admits a reversion, and embeds it into $\mathrm{Br}_2(\mathcal{Z}(\mathrm{Vec}_{K_{32}})) \subset \mathrm{Pic}(\mathcal{Z}(\mathrm{Vec}_{K_{32}}))$ so that no connected representative in the entire Morita class (including non-Azumaya connected algebras supported on nontrivial flux sectors) admits either a braided or a reverse-braided reversion.
+
+\item \emph{Classical commutative-ring Azumaya algebras without involution.} Over a field $F$, Albert's theorem implies that every central simple $F$-algebra of period $2$ in $\mathrm{Br}(F)$ (not merely a Brauer-equivalent algebra, but every algebra in the class, including the unique underlying division algebra) admits an involution of the first kind. Over commutative rings $R$ with nontrivial Picard group $\mathrm{Pic}(R)$, however, an Azumaya $R$-algebra $A$ of period $2$ in $\mathrm{Br}(R)$ need not itself admit an involution: Saltman \cite{Sal78} proved that $A$ has an involution of the first kind if and only if the corestriction of $[A]$ vanishes when $\mathrm{Pic}(R)$ has no $2$-torsion and constructed individual period-$2$ Azumaya algebras without involution, followed by cohomological obstructions and division-like examples due to Knus, Parimala, and Srinivas \cite{KPS90}, Parimala and Srinivas \cite{PS92}, First \cite{Fir15}, and First and Williams \cite{FW20}. Solving a longstanding open problem, Auel, First, and Williams \cite{AFW19} constructed a smooth affine commutative domain $R$ (approximating the classifying space $B(\mathrm{SL}_4 / \mu_2)$) and a degree-$4$, period-$2$ Azumaya $R$-algebra $A$ such that \emph{no} Brauer-equivalent Azumaya $R$-algebra admits an involution of the first kind (and every Brauer-equivalent algebra admitting an anti-automorphism has degree divisible by $8$). That affine-scheme setting is orthogonal to braided fusion categories: $\mathrm{Coh}(R)$ is neither finite nor semisimple, whereas $\mathrm{Rep}_{\mathbb{C}}(G)$ is a finite semisimple Tannakian category over $\mathbb{C}$ in which \emph{every} order-$2$ class $[X]$ contains a separable anti-automorphic representative (and the anti-automorphism need not be involutive). What causes the obstruction in $\mathrm{Rep}_{\mathbb{C}}(K_{32})$ is instead the combination of connectedness ($\mu(Y) = 1$, analogous to indecomposability of the underlying projective module up to line-bundle twist) with the failure of $\mathrm{Hom}(K_{32}, \mathbb{C}^{\times})$ to separate the central commutator $c \in [K_{32}, K_{32}]$ carrying $\beta_2(c, c) = -1$. Notably, in both \cite{AFW19} and our sharp finite-group example $K_{32}$, the minimal obstructed Azumaya algebra has matrix degree $4$ ($\dim_{\mathbb{C}} R_+ = 4$, $\dim_{\mathbb{C}} X_1 = 16$).
+
+\item \emph{Twisted Frobenius--Schur indicators of projective representations.} For an ordinary irreducible complex representation $V$ of a finite group $G$, the classical Frobenius--Schur indicator distinguishes orthogonal ($+1$), symplectic ($-1$), and non-self-dual ($0$) representations; in both the $+1$ and $-1$ cases $\mathrm{End}_{\mathbb{C}}(V)$ admits a $G$-equivariant anti-automorphism (in fact an orthogonal or symplectic involution). For projective representations with a two-torsion cocycle $\beta$, projective Frobenius--Schur indicators and projective characters multiplied by linear characters were investigated by Higgs \cite{Hig88,Hig25}. In our setting (Theorem 1.2 below), an algebra isomorphism $\mathrm{End}_{\mathbb{C}}(R) \cong \mathrm{End}_{\mathbb{C}}(R)^{\mathrm{op}}$ in $\mathrm{Rep}_{\mathbb{C}}(G)$ for an irreducible $\beta$-representation $R$ ($\beta(g, h) \in \{\pm 1\}$) is equivalent to \emph{twisted self-duality} $R \cong \chi \otimes R^*$ for some $\chi \in \mathrm{Hom}(G, \mathbb{C}^{\times})$, and automatically upgrades to a nondegenerate bilinear form $B : R \times R \to \mathbb{C}$ satisfying $B(R(g)u, R(g)v) = \chi(g)\,B(u, v)$ and $B(v, u) = \varepsilon\,B(u, v)$ with $\varepsilon \in \{+1, -1\}$, so any $G$-equivariant unital anti-automorphism can be replaced by an \emph{involutive} one ($\psi^2 = \mathrm{id}$). Thus the obstruction in Theorem 1.1 is strictly stronger than forbidding involutions: even non-involutive anti-automorphisms fail on all connected representatives, and conversely whenever a connected representative in $\mathrm{Rep}_{\mathbb{C}}(G)$ ($\beta$ sign-valued) admits an anti-automorphism, it automatically admits an involutive one.
+\end{enumerate}
+
+\subsection{Summary of further main theorems}
+
+Beyond Theorem 1.1, we develop a complete structural picture organized around six further theorems (together with the general categorical Morita-monoid and Azumaya foundations established in Section 2).
+
+\begin{theorem}[Twisted Frobenius--Schur characterization and central-commutator obstruction]\label{the:1.2}
+Let $G$ be a finite group and let $\beta : G \times G \to \{+1, -1\} \subset \mathbb{C}^{\times}$ be a normalized sign $2$-cocycle.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every irreducible $\beta$-representation $R$, $\mathrm{End}_{\mathbb{C}}(R)$ is isomorphic to $\mathrm{End}_{\mathbb{C}}(R)^{\mathrm{op}}$ in $\mathrm{Rep}_{\mathbb{C}}(G)$ if and only if $R$ is twisted self-dual (there exist $\chi \in \mathrm{Hom}(G, \mathbb{C}^{\times})$ and a linear isomorphism $\Phi : R \xrightarrow{\sim} R^*$ with $\Phi(R(g)v)(w) = \chi(g)\,\Phi(v)(R(g)^{-1}w)$), if and only if $R$ carries a nondegenerate bilinear form $B$ with $B(v, u) = \varepsilon\,B(u, v)$ ($\varepsilon \in \{\pm 1\}$) and $B(R(g)u, R(g)v) = \chi(g)\,B(u, v)$ (in which case $\mathrm{End}_{\mathbb{C}}(R)$ admits an involutive $G$-equivariant anti-automorphism). For any nonzero $\beta$-representation $R$, the Morita class $[{\mathrm{End}}_{\mathbb{C}}(R)]$ in $\mathrm{Rep}_{\mathbb{C}}(G)$ contains a connected anti-automorphic algebra if and only if $G$ admits at least one twisted self-dual irreducible $\beta$-representation; when none exists, $\min\{\mu(Y) : Y \sim_{\mathrm{M}} \mathrm{End}_{\mathbb{C}}(R),\; Y \cong Y^{\mathrm{op}}\} = 2$, attained by a separable representative.
+\item \textup{(\emph{Central-commutator criterion}.)} Suppose $c \in Z(G)$ is a commutator $c = xyx^{-1}y^{-1}$ ($x, y \in G$) satisfying $\beta(c, g) = \beta(g, c)$ for all $g \in G$, $c^k = 1$ for an even integer $k$, and $\prod_{j=0}^{k-1} \beta(c, c^j) = -1$ (in particular, this holds whenever $c^2 = 1$ and $\beta(c, c) = -1$). Then $\beta$ is not a coboundary, no irreducible $\beta$-representation of $G$ is twisted self-dual, and for every nonzero $\beta$-representation $R$ the Morita class of $\mathrm{End}_{\mathbb{C}}(R)$ in $\mathrm{Rep}_{\mathbb{C}}(G)$ has exact order $2$ and admits no connected anti-automorphic representative. If moreover every commutator of $G$ lies in the cyclic subgroup $\langle c \rangle$ ($[G, G] \le \langle c \rangle$), then for every nonzero $\beta$-representation $R$ the Morita class of the grade-one algebra $\mathrm{End}_{\mathbb{C}}(R)$ in $\mathcal{Z}(\mathrm{Vec}_G)$ has exact order $2$, admits no connected representative isomorphic to either $Y^{\mathrm{op}}$ or $Y^{\mathrm{rev\text{-}op}}$, and satisfies $\mu(Y) \ge 2$ for every representative $Y$ isomorphic to $Y^{\mathrm{op}}$ or $Y^{\mathrm{rev\text{-}op}}$.
+
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Uniform flux-sector strengthening at order $512$]\label{the:1.3}
+Let $K_{512} = (\mathbb{Z}/4\mathbb{Z})^4 \times (\mathbb{Z}/2\mathbb{Z})$ have multiplication
+\[
+(a_1, b_1, u_1, v_1, d_1) \cdot (a_2, b_2, u_2, v_2, d_2) = (a_1 + a_2, b_1 + b_2, u_1 + u_2, v_1 + v_2, d_1 + d_2 + \overline{a_1 b_2 + u_1 v_2})
+\]
+and normalized sign $2$-cocycle $\beta_{512}(p, q) = +1$ if $(\widetilde{d}_1 + \widetilde{d}_2 + \widetilde{a}_1\widetilde{b}_2 + \widetilde{u}_1\widetilde{v}_2) \bmod 4 < 2$ and $-1$ otherwise, with central involution $c = (0, 0, 0, 0, 1)$. Then $|K_{512}| = 512$ and for every one of the $512$ elements $g \in K_{512}$ one has $c \in [C_{K_{512}}(g), C_{K_{512}}(g)]$; consequently, for every $g \in K_{512}$, the restriction $\beta_{512}|_{C_{K_{512}}(g)}$ is not a coboundary and admits no twisted self-dual irreducible projective representation (in addition to obstructing all connected representatives in $\mathcal{Z}(\mathrm{Vec}_{K_{512}})$). By contrast, in $K_{32}$ the element $g_0 = (1, 0, 0)$ has abelian centralizer $H_0 = C_{K_{32}}(g_0)$ of order $16$ whose restricted cocycle $\beta_2|_{H_0}$ admits an irreducible twisted self-dual representation (even though the induced connected algebra in $\mathcal{Z}(\mathrm{Vec}_{K_{32}})$ still fails to be anti-automorphic globally).
+
+\end{theorem}
+
+\begin{theorem}[Parity dichotomy for the Heisenberg quotient family $K(k)$]\label{the:1.4}
+For every integer $k \ge 1$, let $K(k) = (\mathbb{Z}/2k\mathbb{Z})^2 \times (\mathbb{Z}/k\mathbb{Z})$ with multiplication $(a_1, b_1, d_1)(a_2, b_2, d_2) = (a_1 + a_2, b_1 + b_2, d_1 + d_2 + (a_1 b_2 \bmod k))$ and normalized sign $2$-cocycle
+\[
+\beta_k(p, q) = \begin{cases} +1 & \text{if } (\widetilde{d}_1 + \widetilde{d}_2 + \widetilde{a}_1 \widetilde{b}_2) \bmod 2k < k, \\ -1 & \text{if } (\widetilde{d}_1 + \widetilde{d}_2 + \widetilde{a}_1 \widetilde{b}_2) \bmod 2k \ge k. \end{cases}
+\]
+Then $|K(k)| = 4k^3$, $\beta_k$ is a non-coboundary sign $2$-cocycle of exact cohomological order $2$ for every $k \ge 1$, and the central commutator generator $c_k = (0, 0, 1) = [(1, 0, 0), (0, 1, 0)]$ has order $k$ and yields a sharp parity dichotomy:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item If $k$ is even, the $2k$-dimensional Schr\"odinger representation $R_{k,+}$ on $\mathbb{C}^{\mathbb{Z}/2k\mathbb{Z}}$ is irreducible, and its Azumaya classes in both $\mathrm{Rep}_{\mathbb{C}}(K(k))$ and $\mathcal{Z}(\mathrm{Vec}_{K(k)})$ have exact Morita order $2$, admit no connected representative isomorphic to $Y^{\mathrm{op}}$ (or $Y^{\mathrm{rev\text{-}op}}$), and have sharp minimum anti-automorphic unit multiplicity $2$.
+\item If $k$ is odd, $\beta_k$ admits a two-dimensional irreducible Pauli representation $P_k$ carrying a signed twisted bilinear form, so its Azumaya classes in both $\mathrm{Rep}_{\mathbb{C}}(K(k))$ and $\mathcal{Z}(\mathrm{Vec}_{K(k)})$ have exact Morita order $2$ and are themselves connected, separable, Azumaya, and isomorphic to both their braided and reverse-braided opposites ($\mu_{\min} = 1$).
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:heisenberg} records the invariants of the first six members of the family $K(k)$ together with $K_{512}$.
+
+\begin{table}[ht]
+\centering
+\caption{Quantitative invariants of the Heisenberg central quotients $K(k)$ ($1 \le k \le 6$) and the uniform two-mode quotient $K_{512}$. For $K(k)$, the minimum irreducible $\beta_k$-representation dimension is $2^{v_2(k)+1}$ (so $4$ for $k = 6$ via reduction to $K(2)$, whereas $\dim_{\mathbb{C}} R_{6,+} = 12$).}
+\label{tab:heisenberg}
+\small
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Group & $|G|$ & $|Z(G)|$ & $\mathrm{rk}(\mathrm{Rep})$ & $\mathrm{rk}(\mathcal{Z}(\mathrm{Vec}))$ & $\mathrm{FPdim}(\mathcal{Z})$ & Min $\beta$-dim & Connected $Y \cong Y^{\mathrm{op}}$ \\
+\midrule
+$K(1)$ & $4$ & $4$ & $4$ & $16$ & $16$ & $2$ & Yes ($\mu_{\min} = 1$) \\
+$K(2) = K_{32}$ & $32$ & $8$ & $20$ & $352$ & $1024$ & $4$ & No ($\mu_{\min} = 2$) \\
+$K(3)$ & $108$ & $12$ & $44$ & $1680$ & $11664$ & $2$ & Yes ($\mu_{\min} = 1$) \\
+$K(4)$ & $256$ & $16$ & $88$ & $6400$ & $65536$ & $8$ & No ($\mu_{\min} = 2$) \\
+$K(5)$ & $500$ & $20$ & $116$ & $11920$ & $250000$ & $2$ & Yes ($\mu_{\min} = 1$) \\
+$K(6)$ & $864$ & $24$ & $220$ & $36960$ & $746496$ & $4$ & No ($\mu_{\min} = 2$) \\
+$K_{512}$ & $512$ & $32$ & $272$ & $47104$ & $262144$ & $16$ & No ($\mu_{\min} = 2$, all sectors) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Sharp order-$32$ minimality across all finite groups]\label{the:1.5}\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \textup{(\emph{Low-degree automatic duality}.)} For any group $G$, any sign $2$-cocycle $\beta$ on $G$, and any nonzero $\beta$-representation $R$ with $\dim_{\mathbb{C}} R \le 2$, $R$ is automatically twisted self-dual (via the determinant pairing when $\dim_{\mathbb{C}} R = 2$).
+\item \textup{(\emph{Divisibility by $4$}.)} If $G$ is a finite group with $4 \nmid \lvert G \rvert$, then every two-torsion $2$-cocycle $\beta \in Z^2(G, \mathbb{C}^{\times})$ ($[\beta]^2 =\allowbreak 1$ in $H^2(G, \mathbb{C}^{\times})$) is a coboundary.
+\item \textup{(\emph{Strict threshold $\lvert G \rvert = 32$}.)} For every finite group $G$ with $\lvert G \rvert < 32$, every two-torsion $2$-cocycle $\beta \in Z^2(G, \mathbb{C}^{\times})$, and every nonzero $\beta$-representation $R$, the Morita class $[{\mathrm{End}}_{\mathbb{C}}(R)]$ in $\mathrm{Rep}_{\mathbb{C}}(G)$ admits a connected, separable, Azumaya representative $Y$ satisfying $Y \cong Y^{\mathrm{op}}$. At $\lvert G \rvert = 32$, $(K_{32}, \beta_2)$ fails this property.
+
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Automatic anti-automorphicity in abelian, pointed, and super-Tannakian regimes]\label{the:1.6}\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \textup{(\emph{All finite abelian groups}.)} For every finite abelian group $A$, every two-torsion $2$-cocycle $\beta \in Z^2(A, \mathbb{C}^{\times})$, and every nonzero $\beta$-representation $R$, the class $[{\mathrm{End}}_{\mathbb{C}}(R)]$ in $\mathrm{Rep}_{\mathbb{C}}(A)$ contains a connected, separable, Azumaya anti-automorphic representative, and in fact every connected representative $Y \sim_{\mathrm{M}} \mathrm{End}_{\mathbb{C}}(R)$ satisfies $Y \cong Y^{\mathrm{op}}$.
+\item \textup{(\emph{Pointed braided fusion categories}.)} Let $A$ be a finite abelian group equipped with a bimultiplicative braiding $c : A \times A \to \mathbb{C}^{\times}$ whose symmetric bicharacter $b_q(a_1, a_2) =\allowbreak c(a_1, a_2)c(a_2, a_1)$ is nondegenerate, and let $P = (H, \psi)$ ($H \le A$, $\psi \in Z^2(H, \mathbb{C}^{\times})$) be a pointed connected algebra whose opposite-ratio skew pairing $r_P(x, y) =\allowbreak c(x, y)\psi(y, x)\psi(x, y)^{-1}$ is nondegenerate and induces an involutive Davydov--Nikshych reflection $\sigma(a) = a f(a)$ ($r_P(f(a), k) = b_q(a, k)^{-1}$, $\sigma^2 = \mathrm{id}_A$). Then $\sigma$ preserves the quadratic form $q(a) = c(a, a)$, $r_P$ is symmetric, and $P$ is automatically gauge-antiautomorphic: there exists $u : H \to \mathbb{C}^{\times}$ such that $\psi(x, y) =\allowbreak c(x, y)\psi(y, x)\allowbreak u(x) u(y) u(xy)^{-1}$ for all $x, y \in H$.
+\item \textup{(\emph{Super-vector spaces}.)} In the rank-$2$ symmetric super-Tannakian category $\mathrm{sVec}_{\mathbb{C}}$ (with odd invertible object $\pi$ satisfying $\pi \otimes \pi \cong \mathbf{1}$ and $c_{\pi,\pi} = -\mathrm{id}_{\pi \otimes \pi}$), the Clifford algebra $\mathrm{Cliff}_1 = \mathbf{1} \oplus \pi$ (with $\pi^2 = 1$) is connected, separable, and Azumaya, has exact Morita order $2$, and satisfies $\mathrm{Cliff}_1 \cong \mathrm{Cliff}_1^{\mathrm{op}}$ and $\mathrm{Cliff}_1 \cong \mathrm{Cliff}_1^{\mathrm{rev\text{-}op}}$.
+\end{enumerate}
+\end{theorem}
+
+The remainder of the paper is organized as follows. Section 2 establishes the categorical foundations of the Morita monoid and Azumaya algebras in an arbitrary braided fusion category over $\mathbb{C}$. Section 3 constructs the finite-group models $\mathrm{Rep}_{\mathbb{C}}(G)$ and $\mathcal{Z}(\mathrm{Vec}_G)$ via Yetter--Drinfeld modules, classifies Morita classes of grade-one endomorphism algebras without assuming separability, and proves Theorem 1.2. Section 4 analyzes the Heisenberg quotient family $K(k)$, its specialization $K_{32}$, and the uniform two-mode group $K_{512}$, proving Theorems 1.1, 1.3, and 1.4. Section 5 proves the sharp order-$32$ minimality theorem (Theorem 1.5) and the three automatic anti-automorphicity theorems (Theorem 1.6), and concludes with open questions on minimal categorical rank and Frobenius--Perron dimension. Section 6 records the correspondence with the machine-verified formalization.
+
+\section{The Morita Monoid and Azumaya Algebras in Braided Fusion Categories}
+
+\subsection{Braided fusion categories, algebra objects, and module categories}
+
+We work with a self-contained axiomatization of a braided fusion category $\mathcal{B}$ over $\mathbb{C}$ \cite{DGNO10,EGNO15}. Specifically, $\mathcal{B}$ consists of a type of objects, finite-dimensional complex vector spaces $\mathrm{Hom}_{\mathcal{B}}(X, Y)$ with $\mathbb{C}$-bilinear associative unital composition (written diagrammatically as $f; g : X \to Z$ for $f : X \to Y$ and $g : Y \to Z$, or in functional order $g \circ f$ in prose), a $\mathbb{C}$-bilinear monoidal product $\otimes$ with unit $\mathbf{1}$, natural associator and unitor isomorphisms $\alpha_{X,Y,Z} : (X \otimes Y) \otimes Z \xrightarrow{\sim} X \otimes (Y \otimes Z)$, $\lambda_X : \mathbf{1} \otimes X \xrightarrow{\sim} X$, $\rho_X : X \otimes \mathbf{1} \xrightarrow{\sim} X$ satisfying the pentagon and triangle axioms, a zero object $0$ and finite biproducts $X \oplus Y$, two-sided rigid duals $(X^*, \mathrm{ev}_X, \mathrm{coev}_X)$ and $({}^*X, \mathrm{ev}'_X, \mathrm{coev}'_X)$ satisfying the zigzag identities, a finite family of pairwise non-isomorphic simple objects $\{S_i\}_{i \in I}$ (with $\dim_{\mathbb{C}} \mathrm{Hom}_{\mathcal{B}}(S_i, S_i) = 1$, $\mathrm{Hom}_{\mathcal{B}}(S_i, S_j) = 0$ for $i \ne j$, and $\dim_{\mathbb{C}} \mathrm{Hom}_{\mathcal{B}}(\mathbf{1}, \mathbf{1}) = 1$) such that every object splits as a finite biproduct of objects from $\{S_i\}$ (semisimplicity), and a natural braiding isomorphism $c_{X,Y} : X \otimes Y \xrightarrow{\sim} Y \otimes X$ satisfying both hexagon identities:
+\[
+\alpha_{X,Y,Z} \circ c_{X, Y \otimes Z} \circ \alpha_{Y,Z,X} = (\mathrm{id}_Y \otimes c_{X,Z}) \circ \alpha_{Y,X,Z} \circ (c_{X,Y} \otimes \mathrm{id}_Z),
+\]
+\[
+\alpha_{X,Y,Z}^{-1} \circ c_{X \otimes Y, Z} \circ \alpha_{Z,X,Y}^{-1} = (c_{X,Z} \otimes \mathrm{id}_Y) \circ \alpha_{X,Z,Y}^{-1} \circ (\mathrm{id}_X \otimes c_{Y,Z})
+\]
+(stated here in functional composition order). The \emph{rank} of $\mathcal{B}$ is $\mathrm{rk}(\mathcal{B}) := |I|$. The category $\mathcal{B}$ is \emph{symmetric} if $c_{Y,X} \circ c_{X,Y} = \mathrm{id}_{X \otimes Y}$ for all $X, Y$. An object $X$ is \emph{(M\"uger) transparent} if $c_{Y,X} \circ c_{X,Y} = \mathrm{id}_{X \otimes Y}$ for all $Y \in \mathcal{B}$, and $\mathcal{B}$ is \emph{nondegenerate} if its M\"uger center reduces to multiples of $\mathbf{1}$: every transparent object $X$ splits as a finite biproduct $\mathbf{1}^{\oplus n}$ \cite{DMNO13,DGNO10}.
+
+An \emph{algebra object} $A = (A, m_A, u_A) \in \mathrm{Alg}(\mathcal{B})$ obeys associativity $m_A \circ (m_A \otimes \mathrm{id}_A) = m_A \circ (\mathrm{id}_A \otimes m_A) \circ \alpha_{A,A,A}$ and unitality $m_A \circ (u_A \otimes \mathrm{id}_A) = \lambda_A$, $m_A \circ (\mathrm{id}_A \otimes u_A) = \rho_A$. An algebra morphism $f : A \to C$ satisfies $f \circ m_A = m_C \circ (f \otimes f)$ and $f \circ u_A = u_C$; an algebra isomorphism is an invertible algebra morphism. We define:
+
+\begin{itemize}[leftmargin=1.8em]
+\item the \emph{unit algebra} $\mathbf{1} = (\mathbf{1}, \lambda_{\mathbf{1}}, \mathrm{id}_{\mathbf{1}})$;
+\item the \emph{braided opposite} $A^{\mathrm{op}} = (A, m_A \circ c_{A,A}, u_A)$ and \emph{reverse-braided opposite} $A^{\mathrm{rev\text{-}op}} = (A, m_A \circ c_{A,A}^{-1}, u_A)$;
+\item the \emph{braided tensor product} $A \otimes_{\mathcal{B}} C$ on $A \otimes C$, with unit $(u_A \otimes u_C) \circ \lambda_{\mathbf{1}}^{-1}$ and multiplication $(m_A \otimes m_C) \circ \mu_{A,C}$, where $\mu_{A,C} : (A \otimes C) \otimes (A \otimes C) \xrightarrow{\sim} (A \otimes A) \otimes (C \otimes C)$ applies $c_{C,A}$ to the middle factors conjugated by associators;
+\item \emph{connectedness} $\mu(A) := \dim_{\mathbb{C}} \mathrm{Hom}_{\mathcal{B}}(\mathbf{1}, A) = 1$, \emph{anti-automorphicity} $A \cong A^{\mathrm{op}}$, and \emph{reverse anti-automorphicity} $A \cong A^{\mathrm{rev\text{-}op}}$;
+\item \emph{separability}: existence of an $(A, A)$-bimodule section $s : A \to A \otimes A$ of $m_A$ ($m_A \circ s = \mathrm{id}_A$) \cite{DMNO13,EGNO15}.
+\end{itemize}
+
+The associativity of $A^{\mathrm{op}}$ and $A^{\mathrm{rev\text{-}op}}$ follows directly from naturality of $c$ together with the hexagon axioms and the braided Yang--Baxter identity
+\begin{align*}
+&(c_{Y,Z} \otimes \mathrm{id}_X) \circ \alpha_{Y,Z,X}^{-1} \circ (\mathrm{id}_Y \otimes c_{X,Z}) \circ \alpha_{Y,X,Z} \circ (c_{X,Y} \otimes \mathrm{id}_Z) \\
+&\qquad = \alpha_{Z,Y,X}^{-1} \circ (\mathrm{id}_Z \otimes c_{X,Y}) \circ \alpha_{Z,X,Y} \circ (c_{X,Z} \otimes \mathrm{id}_Y) \circ \alpha_{X,Z,Y}^{-1}.
+\end{align*}
+Similarly, the hexagon axioms make $A \otimes_{\mathcal{B}} C$ associative and unital, with canonical algebra inclusions $\iota_A = (\mathrm{id}_A \otimes u_C) \circ \rho_A^{-1} : A \to A \otimes_{\mathcal{B}} C$ and $\iota_C = (u_A \otimes \mathrm{id}_C) \circ \lambda_C^{-1} : C \to A \otimes_{\mathcal{B}} C$ satisfying $m_{A \otimes_{\mathcal{B}} C} \circ (\iota_A \otimes \iota_C) = \mathrm{id}_{A \otimes C}$ and $m_{A \otimes_{\mathcal{B}} C} \circ (\iota_C \otimes \iota_A) = c_{C,A}$. Passing to the reverse braiding $\widetilde{c}_{X,Y} := c_{Y,X}^{-1}$ on the same monoidal category yields a braided fusion category $\widetilde{\mathcal{B}}$ together with the canonical braided swap algebra isomorphism and opposite involutivity
+\[
+c_{C,A} : C \otimes_{\widetilde{\mathcal{B}}} A \xrightarrow{\;\sim\;} A \otimes_{\mathcal{B}} C, \qquad (A^{\mathrm{op}})^{\mathrm{rev\text{-}op}} = A = (A^{\mathrm{rev\text{-}op}})^{\mathrm{op}}.
+\]
+
+A right $A$-module $M = (M, \mathrm{act}_M)$ satisfies $\mathrm{act}_M \circ (\mathrm{act}_M \otimes \mathrm{id}_A) = \mathrm{act}_M \circ (\mathrm{id}_M \otimes m_A) \circ \alpha_{M,A,A}$ and $\mathrm{act}_M \circ (\mathrm{id}_M \otimes u_A) = \rho_M$. Every $V \in \mathcal{B}$ acts on the left of $\mathrm{Mod}_{\mathcal{B}}(A)$ via $V \triangleright M := (V \otimes M, (\mathrm{id}_V \otimes \mathrm{act}_M) \circ \alpha_{V,M,A})$, with functorial action $f \triangleright \varphi = f \otimes \varphi$, module-category associator $\alpha_{V,W,M} : (V \otimes W) \triangleright M \xrightarrow{\sim} V \triangleright (W \triangleright M)$, and unitor $\lambda_M : \mathbf{1} \triangleright M \xrightarrow{\sim} M$. Two algebras $A, C \in \mathrm{Alg}(\mathcal{B})$ are \emph{Morita equivalent} ($A \sim_{\mathrm{M}} C$) if there exists a $\mathbb{C}$-linear equivalence of categories $(F, G, \eta, \varepsilon) : \mathrm{Mod}_{\mathcal{B}}(A) \simeq \mathrm{Mod}_{\mathcal{B}}(C)$ equipped with natural right $C$-module isomorphisms $s_{V,M} : F(V \triangleright M) \xrightarrow{\sim} V \triangleright F(M)$ satisfying the pentagon and unit coherence equations
+\[
+(\mathrm{id}_V \triangleright s_{W,M}) \circ s_{V, W \triangleright M} \circ F(\alpha_{V,W,M}) = \alpha_{V,W,F(M)} \circ s_{V \otimes W, M}, \qquad \lambda_{F(M)} \circ s_{\mathbf{1}, M} = F(\lambda_M).
+\]
+(In our public specification, left action objects are quantified representation-independently via universal $\mathcal{B}$-action cones so that the definition of $A \sim_{\mathrm{M}} C$ carries no choice of parenthesization; this is canonically equivalent to the explicit data above).
+
+An algebra $A \in \mathrm{Alg}(\mathcal{B})$ is \emph{Azumaya} \cite{VOZ98} if both its left braided-opposite product and its right reverse-braided-opposite product are Morita-trivial: $A^{\mathrm{op}} \otimes_{\mathcal{B}} A \sim_{\mathrm{M}} \mathbf{1}$ and $A \otimes_{\mathcal{B}} A^{\mathrm{rev\text{-}op}} \sim_{\mathrm{M}} \mathbf{1}$ (in particular, whenever $A$ is nonzero and the canonical Azumaya comparison morphisms identify $A^{\mathrm{op}} \otimes_{\mathcal{B}} A$ and $A \otimes_{\mathcal{B}} A^{\mathrm{rev\text{-}op}}$ with the internal endomorphism algebra $\underline{\mathrm{End}}(A) \sim_{\mathrm{M}} \mathbf{1}$). We say $A$ has \emph{Morita order two} if $A \otimes_{\mathcal{B}} A \sim_{\mathrm{M}} \mathbf{1}$ and $A \not\sim_{\mathrm{M}} \mathbf{1}$.
+
+\subsection{Morita congruence, Azumaya inversion, and categorical Yoneda reconstruction}
+
+\begin{theorem}[Morita monoid and Azumaya foundations]\label{the:2.1}
+Let $\mathcal{B}$ be any braided fusion category over $\mathbb{C}$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Morita equivalence $\sim_{\mathrm{M}}$ is an equivalence relation on $\mathrm{Alg}(\mathcal{B})$, contains algebra isomorphism ($A \cong C \implies A \sim_{\mathrm{M}} C$), and is a congruence for the braided tensor product: if $A_1 \sim_{\mathrm{M}} A_2$ and $C_1 \sim_{\mathrm{M}} C_2$, then $A_1 \otimes_{\mathcal{B}} C_1 \sim_{\mathrm{M}} A_2 \otimes_{\mathcal{B}} C_2$.
+\item The braided tensor product is unital and associative up to algebra isomorphism: $\mathbf{1} \otimes_{\mathcal{B}} A \cong A \cong A \otimes_{\mathcal{B}} \mathbf{1}$ and $(A \otimes_{\mathcal{B}} C) \otimes_{\mathcal{B}} D \cong A \otimes_{\mathcal{B}} (C \otimes_{\mathcal{B}} D)$.
+\item Every Azumaya algebra $A \in \mathrm{Alg}(\mathcal{B})$ is two-sided Morita-invertible ($A^{\mathrm{op}} \otimes_{\mathcal{B}} A \sim_{\mathrm{M}} \mathbf{1}$ and $A \otimes_{\mathcal{B}} A^{\mathrm{rev\text{-}op}} \sim_{\mathrm{M}} \mathbf{1}$), satisfies $A^{\mathrm{op}} \sim_{\mathrm{M}} A^{\mathrm{rev\text{-}op}}$, and obeys the order-two equivalence
+\[
+A \otimes_{\mathcal{B}} A \sim_{\mathrm{M}} \mathbf{1} \iff A \sim_{\mathrm{M}} A^{\mathrm{op}} \iff A \sim_{\mathrm{M}} A^{\mathrm{rev\text{-}op}}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Reflexivity is the identity equivalence; transitivity composes $(F_1, s^{(1)})$ and $(F_2, s^{(2)})$ via $s^{(21)}_{V,M} = (\mathrm{id}_V \triangleright \mathrm{id}) \circ s^{(2)}_{V, F_1(M)} \circ F_2(s^{(1)}_{V,M})$. For symmetry, given $(F, G, \eta, \varepsilon, s) : \mathrm{Mod}_{\mathcal{B}}(A) \simeq \mathrm{Mod}_{\mathcal{B}}(C)$, since $F$ is fully faithful there is for each $V \in \mathcal{B}$ and $P \in \mathrm{Mod}_{\mathcal{B}}(C)$ a unique right $A$-module isomorphism $t_{V,P} : G(V \triangleright P) \xrightarrow{\sim} V \triangleright G(P)$ such that
+\[
+F(t_{V,P}) = (\mathrm{id}_V \triangleright \varepsilon_P^{-1}) \circ s_{V, G(P)}^{-1} \circ \varepsilon_{V \triangleright P},
+\]
+and naturality, pentagon, and unitality of $t$ follow by applying the faithful functor $F$ and using the corresponding axioms for $s$ and naturality of $\varepsilon$. If $e : A \xrightarrow{\sim} C$ is an algebra isomorphism, restriction of scalars along $e^{-1}$ and $e$ gives $\mathrm{Mod}_{\mathcal{B}}(A) \simeq \mathrm{Mod}_{\mathcal{B}}(C)$ strictly commuting with $V \triangleright (-)$. Part (2) is immediate from the unitors $\lambda_A, \rho_A$ and associator $\alpha_{A,C,D}$ together with the hexagon identities.
+
+For braided tensor congruence in (1), it suffices by transitivity to prove $A_1 \otimes_{\mathcal{B}} C \sim_{\mathrm{M}} A_2 \otimes_{\mathcal{B}} C$ when $A_1 \sim_{\mathrm{M}} A_2$, because passing to the reverse-braided category $\widetilde{\mathcal{B}}$ (which has identical right module categories and left $\mathcal{B}$-actions) and applying the algebra isomorphism $c_{C,A} : C \otimes_{\widetilde{\mathcal{B}}} A \xrightarrow{\sim} A \otimes_{\mathcal{B}} C$ then yields $A_2 \otimes_{\mathcal{B}} C_1 \cong C_1 \otimes_{\widetilde{\mathcal{B}}} A_2 \sim_{\mathrm{M}} C_2 \otimes_{\widetilde{\mathcal{B}}} A_2 \cong A_2 \otimes_{\mathcal{B}} C_2$. Fix $C \in \mathrm{Alg}(\mathcal{B})$. We identify $\mathrm{Mod}_{\mathcal{B}}(A \otimes_{\mathcal{B}} C)$ canonically with the category $\mathrm{LMod}_C(\mathrm{Mod}_{\mathcal{B}}(A))$ of internal left $C^{\mathrm{op}}$-modules $(N, \ell)$ in the $\mathcal{B}$-module category $\mathrm{Mod}_{\mathcal{B}}(A)$, where $N \in \mathrm{Mod}_{\mathcal{B}}(A)$ and $\ell : C \triangleright N \to N$ is a right $A$-module morphism satisfying $\ell \circ (u_C \triangleright \mathrm{id}_N) = \lambda_N$ and $\ell \circ (m_{C^{\mathrm{op}}} \triangleright \mathrm{id}_N) = \ell \circ (\mathrm{id}_C \triangleright \ell) \circ \alpha_{C,C,N}$. Explicitly:
+
+\begin{itemize}[leftmargin=1.8em]
+\item Given $M \in \mathrm{Mod}_{\mathcal{B}}(A \otimes_{\mathcal{B}} C)$, restricting $\mathrm{act}_M$ along $\iota_A$ and $\iota_C$ defines right actions $a_A : M \otimes A \to M$ and $a_C : M \otimes C \to M$; setting $\ell := a_C \circ c_{C,M} : C \otimes M \to M$, the cross-relation $m_{A \otimes_{\mathcal{B}} C} \circ (\iota_C \otimes \iota_A) = c_{C,A}$ and the hexagon axiom show that $\ell$ is a right $A$-module morphism, while the Yang--Baxter equation shows that $\ell$ is a left $C^{\mathrm{op}}$-action.
+\item Conversely, given $(N, \ell) \in \mathrm{LMod}_C(\mathrm{Mod}_{\mathcal{B}}(A))$, setting $a_C := \ell \circ c_{C,N}^{-1}$ and $\mathrm{act} := a_C \circ (a_A \otimes \mathrm{id}_C) \circ \alpha_{N,A,C}^{-1} : N \otimes (A \otimes C) \to N$ recovers a right $(A \otimes_{\mathcal{B}} C)$-module, and the two constructions are strictly mutually inverse by $m_{A \otimes_{\mathcal{B}} C} \circ (\iota_A \otimes \iota_C) = \mathrm{id}_{A \otimes C}$.
+\end{itemize}
+
+Now let $(F, G, \eta, \varepsilon, s) : \mathrm{Mod}_{\mathcal{B}}(A_1) \simeq \mathrm{Mod}_{\mathcal{B}}(A_2)$ be a $\mathcal{B}$-module equivalence. Replacing $\eta_N$ by the adjointified unit $\widetilde{\eta}_N := G(\alpha_N^{-1}) \circ \eta_N$ where $\alpha_N = \varepsilon_{F(N)} \circ F(\eta_N)$, we ensure the triangle identity $\varepsilon_{F(N)} \circ F(\widetilde{\eta}_N) = \mathrm{id}_{F(N)}$ for all $N$. Then $F$ transports $(N, \ell) \in \mathrm{LMod}_C(\mathrm{Mod}_{\mathcal{B}}(A_1))$ to $(F(N), F(\ell) \circ s_{C,N}^{-1}) \in \mathrm{LMod}_C(\mathrm{Mod}_{\mathcal{B}}(A_2))$, $G$ transports in the opposite direction using the inverse coherence $t$, the adjointified units $\widetilde{\eta}_N$ and $\varepsilon_P$ intertwine the transported $C^{\mathrm{op}}$-actions, and for any $V \in \mathcal{B}$ the left action $V \triangleright (N, \ell)$ carries the braided-swapped $C^{\mathrm{op}}$-action $(\mathrm{id}_V \triangleright \ell) \circ \tau_{C,V,N}$ where $\tau_{C,V,N} = \alpha_{V,C,N} \circ (c_{C,V} \otimes \mathrm{id}_N) \circ \alpha_{C,V,N}^{-1} : C \triangleright (V \triangleright N) \xrightarrow{\sim} V \triangleright (C \triangleright N)$. Applying the pentagon for $s$ twice together with naturality of $s$ in $c_{C,V}$ shows that $s_{V,N}$ intertwines the swapped $C^{\mathrm{op}}$-actions and satisfies the module-equivalence coherence axioms, giving $A_1 \otimes_{\mathcal{B}} C \sim_{\mathrm{M}} A_2 \otimes_{\mathcal{B}} C$.
+
+For (3), let $A$ be Azumaya, so $A^{\mathrm{op}} \otimes_{\mathcal{B}} A \sim_{\mathrm{M}} \mathbf{1}$ and $A \otimes_{\mathcal{B}} A^{\mathrm{rev\text{-}op}} \sim_{\mathrm{M}} \mathbf{1}$. Using (1) and (2),
+\[
+A^{\mathrm{op}} \cong A^{\mathrm{op}} \otimes_{\mathcal{B}} \mathbf{1} \sim_{\mathrm{M}} A^{\mathrm{op}} \otimes_{\mathcal{B}} (A \otimes_{\mathcal{B}} A^{\mathrm{rev\text{-}op}}) \cong (A^{\mathrm{op}} \otimes_{\mathcal{B}} A) \otimes_{\mathcal{B}} A^{\mathrm{rev\text{-}op}} \sim_{\mathrm{M}} \mathbf{1} \otimes_{\mathcal{B}} A^{\mathrm{rev\text{-}op}} \cong A^{\mathrm{rev\text{-}op}},
+\]
+which also yields $A \otimes_{\mathcal{B}} A^{\mathrm{op}} \sim_{\mathrm{M}} A \otimes_{\mathcal{B}} A^{\mathrm{rev\text{-}op}} \sim_{\mathrm{M}} \mathbf{1}$, establishing two-sided Morita invertibility with inverse $[A^{\mathrm{op}}] = [A^{\mathrm{rev\text{-}op}}]$. If $A \otimes_{\mathcal{B}} A \sim_{\mathrm{M}} \mathbf{1}$, tensoring on the left with $A^{\mathrm{op}}$ yields $A \cong \mathbf{1} \otimes_{\mathcal{B}} A \sim_{\mathrm{M}} (A^{\mathrm{op}} \otimes_{\mathcal{B}} A) \otimes_{\mathcal{B}} A \cong A^{\mathrm{op}} \otimes_{\mathcal{B}} (A \otimes_{\mathcal{B}} A) \sim_{\mathrm{M}} A^{\mathrm{op}} \otimes_{\mathcal{B}} \mathbf{1} \cong A^{\mathrm{op}} \sim_{\mathrm{M}} A^{\mathrm{rev\text{-}op}}$. Conversely, if $A \sim_{\mathrm{M}} A^{\mathrm{op}}$, then $A \otimes_{\mathcal{B}} A \sim_{\mathrm{M}} A^{\mathrm{op}} \otimes_{\mathcal{B}} A \sim_{\mathrm{M}} \mathbf{1}$, and if $A \sim_{\mathrm{M}} A^{\mathrm{rev\text{-}op}}$, then $A \otimes_{\mathcal{B}} A \sim_{\mathrm{M}} A \otimes_{\mathcal{B}} A^{\mathrm{rev\text{-}op}} \sim_{\mathrm{M}} \mathbf{1}$.
+\end{proof}
+
+To classify \emph{all} algebras $Y \sim_{\mathrm{M}} X$ without assuming separability of $Y$, we record the standard internal-endomorphism reconstruction lemma \cite{EGNO15,Ost03b}.
+
+\begin{lemma}[Internal-endomorphism Yoneda reconstruction]\label{lem:2.2}
+Let $(F, G, \eta, \varepsilon, s) : \mathrm{Mod}_{\mathcal{B}}(A) \simeq \mathrm{Mod}_{\mathcal{B}}(C)$ be a left $\mathcal{B}$-module category equivalence for arbitrary $A, C \in \mathrm{Alg}(\mathcal{B})$, and set $M := G(C_C) \in \mathrm{Mod}_{\mathcal{B}}(A)$, where $C_C = (C, m_C)$ is the rank-one free right $C$-module. Then $M$ represents $C$ as its internal endomorphism algebra: there exists a right $A$-module morphism $\ell : C \triangleright M \to M$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item for every $V \in \mathcal{B}$, the map $\Theta_V : \mathrm{Hom}_{\mathcal{B}}(V, C) \to \mathrm{Hom}_A(V \triangleright M, M)$, $f \mapsto \ell \circ (f \triangleright \mathrm{id}_M)$, is a $\mathbb{C}$-linear bijection;
+\item $\ell \circ (u_C \triangleright \mathrm{id}_M) = \lambda_M$ and $\ell \circ (m_C \triangleright \mathrm{id}_M) = \ell \circ (\mathrm{id}_C \triangleright \ell) \circ \alpha_{C,C,M}$.
+
+Consequently, if $E \in \mathrm{Alg}(\mathcal{B})$ also represents the internal endomorphism algebra of $M$ via $\ell_E : E \triangleright M \to M$ satisfying (1) and (2), then the unique morphism $\varphi : C \to E$ with $\ell_E \circ (\varphi \triangleright \mathrm{id}_M) = \ell$ is an algebra isomorphism $C \xrightarrow{\sim} E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each $V \in \mathcal{B}$ and $f \in \mathrm{Hom}_{\mathcal{B}}(V, C)$, the morphism $\widehat{f} := m_C \circ (f \otimes \mathrm{id}_C) : V \triangleright C_C \to C_C$ is a right $C$-module morphism, and $f \mapsto \widehat{f}$ is a bijection $\mathrm{Hom}_{\mathcal{B}}(V, C) \xrightarrow{\sim} \mathrm{Hom}_C(V \triangleright C_C, C_C)$ with inverse $\psi \mapsto \psi \circ (\mathrm{id}_V \otimes u_C) \circ \rho_V^{-1}$ (by unitality and right $C$-linearity). Define $\Psi_V(f) \in \mathrm{Hom}_A(V \triangleright M, M)$ as the unique preimage under $F$ of $\varepsilon_{C_C}^{-1} \circ \widehat{f} \circ (\mathrm{id}_V \triangleright \varepsilon_{C_C}) \circ s_{V,M} : F(V \triangleright M) \to F(M)$. Since $F$ is fully faithful and $s_{V,M}, \varepsilon_{C_C}$ are isomorphisms, $\Psi_V$ is a bijection. Setting $\ell := \Psi_C(\mathrm{id}_C)$, naturality of $s$ in $f : V \to C$ gives $\Psi_V(f) = \ell \circ (f \triangleright \mathrm{id}_M)$, proving (1). Unitality $\widehat{u_C} = \lambda_{C_C}$ and the unit axiom for $s$ give $\ell \circ (u_C \triangleright \mathrm{id}_M) = \lambda_M$, while associativity of $m_C$ and the pentagon for $s$ give $\ell \circ (m_C \triangleright \mathrm{id}_M) = \ell \circ (\mathrm{id}_C \triangleright \ell) \circ \alpha_{C,C,M}$. Finally, comparing two universal objects $(C, \ell)$ and $(E, \ell_E)$ yields mutually inverse morphisms $\varphi : C \leftrightarrows E : \varphi'$ preserving unit and multiplication by uniqueness in (1).
+\end{proof}
+
+\section{Projective Representations, Drinfeld Centers, and the Central-Commutator Obstruction}
+
+\subsection{Projective representations, Skolem--Noether, and the twisted Frobenius--Schur indicator}
+
+Let $G$ be a group. A function $\beta : G \times G \to \mathbb{C}$ is a normalized $2$-cocycle if $\beta(g, h) \ne 0$, $\beta(1, g) = \beta(g, 1) = 1$, and $\beta(g, h)\beta(gh, k) = \beta(h, k)\beta(g, hk)$ for all $g, h, k \in G$. It is a \emph{coboundary} if there exists $c : G \to \mathbb{C}^{\times}$ with $\beta(g, h) = c(g)c(h)c(gh)^{-1}$; \emph{two-torsion} if it is a normalized $2$-cocycle whose pointwise square $\beta^2$ is a coboundary; and a \emph{sign cocycle} if it is a normalized $2$-cocycle taking values in $\{+1, -1\}$ (which is automatically two-torsion, with $\beta^2 = 1$). Notice that if $\beta$ is any two-torsion cocycle with $\beta(g, h)^2 = c(g)c(h)c(gh)^{-1}$ ($c(1) = 1$), choosing a square root $s(g) \in \mathbb{C}^{\times}$ with $s(g)^2 = c(g)$ and $s(1) = 1$ defines a cohomologous normalized sign $2$-cocycle $\beta'(g, h) := \beta(g, h) s(g)^{-1} s(h)^{-1} s(gh) \in \{+1, -1\}$, and rescaling any $\beta$-representation by $s(g)^{-1}$ converts it to a $\beta'$-representation with the exact same conjugation action on $\mathrm{End}_{\mathbb{C}}(R)$.
+
+A (finite-dimensional complex) $\beta$-projective representation of $G$ is a finite-dimensional complex vector space $V$ with linear operators $\rho(g) \in \mathrm{End}_{\mathbb{C}}(V)$ obeying $\rho(1) = \mathrm{id}_V$ and $\rho(g)\rho(h) = \beta(g, h)\rho(gh)$. Setting $\rho^{\mathrm{inv}}(g) := \beta(g, g^{-1})^{-1}\rho(g^{-1})$, the cocycle identities yield $\rho(g)\rho^{\mathrm{inv}}(g) = \rho^{\mathrm{inv}}(g)\rho(g) = \mathrm{id}_V$ and $\rho^{\mathrm{inv}}(h)\rho^{\mathrm{inv}}(g) = \beta(g, h)^{-1}\rho^{\mathrm{inv}}(gh)$. Thus $G$ acts linearly on $\mathrm{End}_{\mathbb{C}}(V)$ by conjugation $g \cdot f := \rho(g) \circ f \circ \rho^{\mathrm{inv}}(g)$, and the dual space $V^*$ is a $\beta^{-1}$-representation via $\rho^*(g) = (\rho^{\mathrm{inv}}(g))^{\mathsf{t}}$; when $\beta$ is a sign cocycle, $\beta^{-1} = \beta$ and $V^*$ is again a $\beta$-representation. A $\beta$-representation $V$ is \emph{irreducible} if $\dim_{\mathbb{C}} V > 0$ and its only $G$-invariant subspaces are $\{0\}$ and $V$. By the algebraic closure of $\mathbb{C}$, every $G$-equivariant endomorphism of an irreducible $\beta$-representation is scalar (Schur's lemma); when $G$ is finite, averaging a projection via $\frac{1}{|G|}\sum_{g \in G} \rho(g) \circ q \circ \rho^{\mathrm{inv}}(g)$ proves complete reducibility (Maschke's theorem), and decomposing the twisted regular representation $\mathbb{C}^{\beta}[G]$ proves finiteness of isomorphism classes of irreducible $\beta$-representations together with the twisted Wedderburn sum-of-squares formula $\sum_{[S]} (\dim_{\mathbb{C}} S)^2 = |G|$.
+
+\begin{proposition}[Equivariant Skolem--Noether and twisted Frobenius--Schur dichotomy]\label{pro:3.1}
+Let $G$ be a group, let $\beta : G \times G \to \{+1, -1\}$ be a sign $2$-cocycle, and let $(V, \rho)$ be a finite-dimensional irreducible $\beta$-representation of $G$. The following three assertions are equivalent:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item $\mathrm{End}_{\mathbb{C}}(V)$ admits a $G$-equivariant unital $\mathbb{C}$-algebra anti-automorphism $\psi$ (that is, a linear bijection with $\psi(\mathrm{id}_V) = \mathrm{id}_V$, $\psi(f_1 f_2) = \psi(f_2)\psi(f_1)$, and $\psi(\rho(g) f \rho^{\mathrm{inv}}(g)) = \rho(g)\psi(f)\rho^{\mathrm{inv}}(g)$ for all $g \in G$, $f \in \mathrm{End}_{\mathbb{C}}(V)$).
+\item $(V, \rho)$ is twisted self-dual: there exist a group homomorphism $\chi : G \to \mathbb{C}^{\times}$ and a linear isomorphism $\Phi : V \xrightarrow{\sim} V^*$ such that $\Phi(\rho(g)v)(w) = \chi(g)\,\Phi(v)(\rho^{\mathrm{inv}}(g)w)$ for all $g \in G$ and $v, w \in V$.
+\item $(V, \rho)$ carries a signed twisted bilinear form: there exist $\chi \in \mathrm{Hom}(G, \mathbb{C}^{\times})$, a sign $\varepsilon \in \{+1, -1\}$, and a nondegenerate $\mathbb{C}$-bilinear form $B : V \times V \to \mathbb{C}$ such that $B(w, v) = \varepsilon\,B(v, w)$ and $B(\rho(g)v, \rho(g)w) = \chi(g)\,B(v, w)$ for all $g \in G$ and $v, w \in V$.
+
+Moreover, when (3) holds, the adjoint map $\psi_B$ defined by $B(v, \psi_B(f)w) = B(fv, w)$ is an involutive ($\psi_B^2 = \mathrm{id}$) $G$-equivariant unital anti-automorphism of $\mathrm{End}_{\mathbb{C}}(V)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1) \implies (2)$. Let $\tau : \mathrm{End}_{\mathbb{C}}(V) \xrightarrow{\sim} \mathrm{End}_{\mathbb{C}}(V^*)$, $\tau(f) = f^{\mathsf{t}}$, be the dual transpose anti-isomorphism. Then $\alpha := \tau \circ \psi^{-1} : \mathrm{End}_{\mathbb{C}}(V) \xrightarrow{\sim} \mathrm{End}_{\mathbb{C}}(V^*)$ is a unital $\mathbb{C}$-algebra isomorphism. By the classical Skolem--Noether theorem (proved directly by picking a nonzero vector $v_0 \in V$ and a functional $\xi_0 \in V^*$ with $\alpha(p_{v_0})(\xi_0) \ne 0$ for a rank-one idempotent $p_{v_0}$ onto $\mathbb{C} v_0$, and setting $\Phi(v) := \alpha(f_v)(\alpha(p_{v_0})\xi_0)$ where $f_v(v_0) = v$), there exists a linear isomorphism $\Phi : V \xrightarrow{\sim} V^*$ with $\alpha(f) = \Phi \circ f \circ \Phi^{-1}$, hence $\psi(f) = \Phi^{-1} \circ f^{\mathsf{t}} \circ \Phi$ for all $f \in \mathrm{End}_{\mathbb{C}}(V)$ (using double-dual reflexivity). For each $g \in G$, the equivariance of $\psi$ says that $\Phi^{-1} \circ (\rho^{\mathrm{inv}}(g))^{\mathsf{t}} \circ f^{\mathsf{t}} \circ \rho(g)^{\mathsf{t}} \circ \Phi = \rho(g) \circ \Phi^{-1} \circ f^{\mathsf{t}} \circ \Phi \circ \rho^{\mathrm{inv}}(g)$ for all $f$, so the invertible operator $T(g) := \Phi^{-1} \circ (\rho^{\mathrm{inv}}(g))^{\mathsf{t}} \circ \Phi \circ \rho^{\mathrm{inv}}(g) \in \mathrm{GL}(V)$ commutes with $\mathrm{End}_{\mathbb{C}}(V)$. Therefore $T(g) = \chi(g)\,\mathrm{id}_V$ for a unique scalar $\chi(g) \in \mathbb{C}^{\times}$, meaning $\Phi \circ \rho(g) = \chi(g)\,(\rho^{\mathrm{inv}}(g))^{\mathsf{t}} \circ \Phi$. Since $\beta(g, h) \in \{\pm 1\}$ satisfies $\beta(g, h) = \beta(g, h)^{-1}$, applying this relation to $gh$ yields
+\[
+\chi(g)\chi(h)\,(\rho^{\mathrm{inv}}(g))^{\mathsf{t}}(\rho^{\mathrm{inv}}(h))^{\mathsf{t}}\Phi = \Phi \rho(g)\rho(h) = \beta(g, h)\chi(gh)\,(\rho^{\mathrm{inv}}(gh))^{\mathsf{t}}\Phi,
+\]
+and since $(\rho^{\mathrm{inv}}(g))^{\mathsf{t}}(\rho^{\mathrm{inv}}(h))^{\mathsf{t}} = (\rho^{\mathrm{inv}}(h)\rho^{\mathrm{inv}}(g))^{\mathsf{t}} = \beta(g, h)^{-1}(\rho^{\mathrm{inv}}(gh))^{\mathsf{t}} = \beta(g, h)(\rho^{\mathrm{inv}}(gh))^{\mathsf{t}}$ and $\beta(g, h) \ne 0$, cancelling gives $\chi(gh) = \chi(g)\chi(h)$ and $\chi(1) = 1$.
+
+$(2) \implies (3)$. Define $B_0(v, w) := \Phi(v)(w)$. Substituting $\rho(g)w$ for $w$ in the relation $\Phi(\rho(g)v)(w) = \chi(g)\Phi(v)(\rho^{\mathrm{inv}}(g)w)$ yields $B_0(\rho(g)v, \rho(g)w) = \chi(g)B_0(v, w)$, and $B_0$ is nondegenerate because $\Phi$ is an isomorphism. Define the transposed isomorphism $\Phi^{\flat} : V \xrightarrow{\sim} V^*$ by $\Phi^{\flat}(v)(w) := B_0(w, v)$. Since the invariance condition is symmetric in $(v, w)$, $\Phi^{\flat}$ also satisfies $\Phi^{\flat} \circ \rho(g) =\allowbreak \chi(g)\,(\rho^{\mathrm{inv}}(g))^{\mathsf{t}} \circ \Phi^{\flat}$. Hence $J := \Phi^{-1} \circ \Phi^{\flat} \in \mathrm{GL}(V)$ commutes with $\rho(g)$ for every $g \in G$. Because $V$ is irreducible, Schur's lemma gives $J = \varepsilon\,\mathrm{id}_V$ for some $\varepsilon \in \mathbb{C}^{\times}$, so $B_0(w, v) = \Phi(J v)(w) = \varepsilon\,B_0(v, w)$ for all $v, w \in V$. Swapping $v$ and $w$ gives $B_0(v, w) = \varepsilon^2 B_0(v, w)$; choosing $v, w$ with $B_0(v, w) \ne 0$ (possible since $\dim_{\mathbb{C}} V > 0$ and $\Phi$ is invertible) gives $\varepsilon^2 = 1$, hence $\varepsilon \in \{+1, -1\}$, and $B = B_0$ satisfies (3) \cite{Hig88,Hig25}.
+
+$(3) \implies (1)$ and involutivity. Given $B$, the map $\Phi(v) = B(v, -)$ is a linear isomorphism $V \xrightarrow{\sim} V^*$ by nondegeneracy and finite dimensionality, so for each $f \in \mathrm{End}_{\mathbb{C}}(V)$ there is a unique $\psi_B(f) \in \mathrm{End}_{\mathbb{C}}(V)$ with $B(v, \psi_B(f)w) = B(fv, w)$. Unitality and anti-multiplicativity are immediate; using $B(w, v) = \varepsilon B(v, w)$ twice gives $B(v, \psi_B^2(f)w) = B(\psi_B(f)v, w) = \varepsilon B(w, \psi_B(f)v) = \varepsilon B(fw, v) = \varepsilon^2 B(v, fw) = B(v, fw)$, so $\psi_B^2(f) = f$; and for every $g \in G$,
+\begin{align*}
+B\bigl(v, \psi_B(\rho(g)f\rho^{\mathrm{inv}}(g))w\bigr) &= B\bigl(\rho(g)f\rho^{\mathrm{inv}}(g)v, w\bigr) = \chi(g)\,B\bigl(f\rho^{\mathrm{inv}}(g)v, \rho^{\mathrm{inv}}(g)w\bigr) \\
+&= B\bigl(v, \rho(g)\psi_B(f)\rho^{\mathrm{inv}}(g)w\bigr),
+\end{align*}
+giving $\psi_B(\rho(g)f\rho^{\mathrm{inv}}(g)) = \rho(g)\psi_B(f)\rho^{\mathrm{inv}}(g)$.
+\end{proof}
+
+\subsection{Unified Yetter--Drinfeld construction of $\mathrm{Rep}_{\mathbb{C}}(G)$ and $\mathcal{Z}(\mathrm{Vec}_G)$ and Morita classification}
+
+For any finite group $G$ and normalized $2$-cocycle $\beta$, a $(G, \beta)$-graded projective representation is a $\beta$-projective representation $(V, \rho)$ equipped with a family of mutually orthogonal idempotents $\{p_a\}_{a \in G} \subset \mathrm{End}_{\mathbb{C}}(V)$ satisfying $\sum_{a \in G} p_a = \mathrm{id}_V$ and $\rho(k) \circ p_a = p_{kak^{-1}} \circ \rho(k)$ for all $k, a \in G$ (so $V = \bigoplus_{a \in G} V_a$ with $V_a = \mathrm{im}(p_a)$ and $\rho(k)(V_a) = V_{kak^{-1}}$). When $\beta = 1$, these are precisely the finite-dimensional complex Yetter--Drinfeld (crossed $G$-) modules, forming the braided fusion category $\mathcal{Z}(\mathrm{Vec}_G)$ \cite{DGNO10,EGNO15}:
+
+\begin{itemize}[leftmargin=1.8em]
+\item the tensor product of $(V, \rho_V, p^V)$ and $(W, \rho_W, p^W)$ is $V \otimes_{\mathbb{C}} W$ with diagonal action $\rho_V(g) \otimes \rho_W(g)$ and convolution grading $p^{V \otimes W}_a = \sum_{h \in G} p^V_h \otimes p^W_{h^{-1}a}$;
+\item the dual $V^*$ carries $(\rho_V(g^{-1}))^{\mathsf{t}}$ and $(p^V_{a^{-1}})^{\mathsf{t}}$, with standard evaluation and basis coevaluation;
+\item the braiding $c_{V,W} : V \otimes_{\mathbb{C}} W \xrightarrow{\sim} W \otimes_{\mathbb{C}} V$ is given by $c_{V,W}(v \otimes w) = \sum_{g \in G} \rho_W(g)(w) \otimes p^V_g(v)$, with inverse $c_{V,W}^{-1}(w \otimes v) = \sum_{g \in G} p^V_g(v) \otimes \rho_W(g^{-1})(w)$.
+\end{itemize}
+
+The full subcategory where $p_1 = \mathrm{id}_V$ (so $p_a = 0$ for all $a \ne 1$) is precisely $\mathrm{Rep}_{\mathbb{C}}(G)$, on which $c_{V,W}(v \otimes w) = w \otimes v$ is the symmetric vector-space flip. This lets us treat $\mathcal{B}_{G,b}$ uniformly for a Boolean parameter $b \in \{\mathrm{true}, \mathrm{false}\}$, with $\mathcal{B}_{G,\mathrm{true}} = \mathrm{Rep}_{\mathbb{C}}(G)$ and $\mathcal{B}_{G,\mathrm{false}} = \mathcal{Z}(\mathrm{Vec}_G)$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Semisimplicity and rank.} Averaging a projection first over grading components ($\sum_{h \in G} p_h q_0 p_h$) and then over $G$ establishes complete reducibility of $(G, \beta)$-graded projective representations, and embedding any irreducible object into the graded twisted regular representation on $\mathbb{C}^{G \times G}$ shows finiteness of simple isomorphism classes. Thus $\mathcal{B}_{G,\mathrm{true}}$ and $\mathcal{B}_{G,\mathrm{false}}$ satisfy all braided fusion category axioms. By Schur orthogonality, $\mathrm{rk}(\mathrm{Rep}_{\mathbb{C}}(G))$ equals the number of conjugacy classes $|\mathrm{Cl}(G)|$. In $\mathcal{Z}(\mathrm{Vec}_G)$, the grading support $\{a \in G : p_a \ne 0\}$ of any irreducible object $S$ is a single conjugacy class $\mathcal{O}_g$ (since $\bigoplus_{a \in \mathcal{O}_g} S_a$ is a nonzero subobject), and induction-restriction gives a bijection between simple classes supported on $\mathcal{O}_g$ and irreducible complex representations of $C_G(g)$, so $\mathrm{rk}(\mathcal{Z}(\mathrm{Vec}_G)) = \sum_{[g] \in \mathrm{Cl}(G)} |\mathrm{Cl}(C_G(g))|$ \cite{DGNO10,EGNO15}.
+\item \emph{Symmetry and nondegeneracy.} $\mathcal{B}_{G,\mathrm{true}} = \mathrm{Rep}_{\mathbb{C}}(G)$ is symmetric. For $\mathcal{B}_{G,\mathrm{false}} = \mathcal{Z}(\mathrm{Vec}_G)$, let $X$ be M\"uger transparent. Testing $c_{Y,X} \circ c_{X,Y} = \mathrm{id}_{X \otimes Y}$ on $Y = \mathbb{C}[G]$ concentrated in degree $1$ (with left-translation $G$-action) yields $p^X_h(x) \otimes \delta_h = p^X_h(x) \otimes \delta_1$ after summing over $h$, forcing $p^X_h = 0$ for all $h \ne 1$, so $X$ is concentrated in degree $1$; then testing against the conjugacy-class object $\mathbb{C}[\mathcal{O}_g]$ (with $\delta_k$ in degree $k$ and conjugation action) yields $\rho_X(g)(x) \otimes \delta_g = x \otimes \delta_g$, forcing $\rho_X(g) = \mathrm{id}_X$ for every $g \in G$. Picking a $\mathbb{C}$-basis splits $X \cong \mathbf{1}^{\oplus \dim X}$, proving that $\mathcal{Z}(\mathrm{Vec}_G)$ is nondegenerate. Conversely, if $G \ne \{1\}$ and $g \in G \setminus \{1\}$, the same test shows $\mathcal{Z}(\mathrm{Vec}_G)$ is \emph{not} symmetric: $\mathbb{C}[\mathcal{O}_g]$ is non-transparent against $\mathbb{C}[G]$ in degree $1$.
+\end{itemize}
+
+Now let $\beta$ be a normalized $2$-cocycle on $G$ and let $S$ be any $(G, \beta)$-graded projective representation (with $p^S_1 = \mathrm{id}_S$ when $b = \mathrm{true}$). Define the \emph{graded endomorphism algebra} $\underline{\mathrm{End}}_{G,b}(S) \in \mathrm{Alg}(\mathcal{B}_{G,b})$ to be $\mathrm{End}_{\mathbb{C}}(S)$ with conjugation $G$-action $g \cdot f = \rho_S(g) f \rho_S^{\mathrm{inv}}(g)$, grading
+\[
+p^{\mathrm{End}}_a(f) := \sum_{x \in G} p^S_{ax} \circ f \circ p^S_x \qquad (a \in G),
+\]
+and ordinary operator composition and identity (here $\beta$ cancels under conjugation, and $p^{\mathrm{End}}_a(f_1)$ composed with $p^{\mathrm{End}}_d(f_2)$ has degree $ad$ by orthogonality of $p^S$). For an ungraded $\beta$-representation $R$, viewing $R$ as concentrated in degree $1$ produces the \emph{grade-one endomorphism algebra} $A_{b}(R) :=\allowbreak \underline{\mathrm{End}}_{G,b}(R)$ (valid for both $b = \mathrm{true}$ and $b = \mathrm{false}$).
+
+\begin{proposition}[Properties and complete Morita classification of $A_b(R)$]\label{pro:3.2}
+Let $G$ be a finite group, $b \in \{\mathrm{true}, \mathrm{false}\}$, $\beta, \beta_1, \beta_2$ normalized $2$-cocycles on $G$, and $R, R_i$ nonzero finite-dimensional projective representations.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \textup{(\emph{Separability, tensor, opposite, Azumaya, triviality}.)} Setting $n = \dim_{\mathbb{C}} R > 0$ and choosing a basis $\{e_i\}_{i=1}^n$ with dual basis $\{e^i\}$, the Casimir map $s(f) = \frac{1}{n} \sum_{i,j=1}^n (f \circ E_{ij}) \otimes E_{ji}$ (where $E_{ij}(v) = e^j(v)e_i$) is a $G$-invariant, degree-$1$, $(A_b(R), A_b(R))$-bimodule section of multiplication, so $A_b(R)$ is separable. Canonical matrix Kronecker and transpose maps give algebra isomorphisms
+\[
+A_b(R_1) \otimes_{\mathcal{B}_{G,b}} A_b(R_2) \cong A_b(R_1 \otimes_{\mathbb{C}} R_2), \qquad A_b(R)^{\mathrm{op}} \cong A_b(R^*) \cong A_b(R)^{\mathrm{rev\text{-}op}}
+\]
+(since $A_b(R)$ sits in degree $1$, where $c$ and $c^{-1}$ both equal the vector-space flip). In particular, both $A_b(R)^{\mathrm{op}} \otimes_{\mathcal{B}_{G,b}} A_b(R) \cong A_b(R^* \otimes_{\mathbb{C}} R)$ and $A_b(R) \otimes_{\mathcal{B}_{G,b}} A_b(R)^{\mathrm{rev\text{-}op}} \cong A_b(R \otimes_{\mathbb{C}} R^*)$ have trivial cocycle $\beta^{-1}\beta = 1$ and are Morita-trivial, so $A_b(R)$ is Azumaya. Moreover, $A_b(R) \sim_{\mathrm{M}} \mathbf{1}$ if and only if $\beta$ is a coboundary.
+\item \textup{(\emph{Complete Morita classification without separability}.)} The category $\mathrm{Mod}_{\mathcal{B}_{G,b}}(A_b(R))$ is equivalent as a left $\mathcal{B}_{G,b}$-module category to the category of finite-dimensional $(G, \beta)$-graded projective representations $S$ satisfying $p^S_1 = \mathrm{id}_S$ when $b = \mathrm{true}$. Consequently, an arbitrary algebra object $Y \in \mathrm{Alg}(\mathcal{B}_{G,b})$ (separable or not) satisfies $A_b(R) \sim_{\mathrm{M}} Y$ if and only if there exists a nonzero $(G, \beta)$-graded projective representation $S$ (with $p^S_1 = \mathrm{id}_S$ if $b = \mathrm{true}$) such that $Y \cong \underline{\mathrm{End}}_{G,b}(S)$. For this $S$, $Y$ is connected if and only if $S$ is irreducible (as a graded $\beta$-representation), and $\mu(Y) \ge 2$ whenever $S$ is reducible.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In (1), $G$-invariance of the Casimir tensor $\sum_{i,j} E_{ij} \otimes E_{ji}$ holds because it represents the coordinate-free swap endomorphism on $R \otimes R$, which commutes with $\rho(g) \otimes \rho(g)$, and its composition image is $n\,\mathrm{id}_R$. The Kronecker product isomorphism $\mathrm{End}_{\mathbb{C}}(R_1) \otimes \mathrm{End}_{\mathbb{C}}(R_2) \xrightarrow{\sim} \mathrm{End}_{\mathbb{C}}(R_1 \otimes R_2)$ and transpose isomorphism $\mathrm{End}_{\mathbb{C}}(R)^{\mathrm{op}} \xrightarrow{\sim} \mathrm{End}_{\mathbb{C}}(R^*)$ are $G$-equivariant and grade-preserving because both factors are concentrated in degree $1$, where $c_{U,V}(u \otimes v) = v \otimes u = c_{U,V}^{-1}(u \otimes v)$. Since $\beta^{-1}\beta = 1$ is a coboundary and $R^* \otimes_{\mathbb{C}} R$, $R \otimes_{\mathbb{C}} R^*$ are nonzero, the Kronecker and transpose isomorphisms give $A_b(R)^{\mathrm{op}} \otimes_{\mathcal{B}_{G,b}} A_b(R) \cong A_b(R^* \otimes_{\mathbb{C}} R) \sim_{\mathrm{M}} \mathbf{1}$ and $A_b(R) \otimes_{\mathcal{B}_{G,b}} A_b(R)^{\mathrm{rev\text{-}op}} \cong A_b(R \otimes_{\mathbb{C}} R^*) \sim_{\mathrm{M}} \mathbf{1}$, proving that $A_b(R)$ is Azumaya.
+
+For (2), associate to each $(G, \beta)$-graded projective representation $S$ the right $A_b(R)$-module $F(S) := S \otimes_{\mathbb{C}} R^*$ with diagonal $G$-action (whose cocycle is $\beta \cdot \beta^{-1} = 1$), grading inherited from $S$ (since $R^*$ sits in degree $1$), and right $\mathrm{End}_{\mathbb{C}}(R)$-action $(s \otimes \alpha) \cdot f := s \otimes (\alpha \circ f)$. Conversely, for $M \in \mathrm{Mod}_{\mathcal{B}_{G,b}}(A_b(R))$, set $G(M) := \mathrm{Hom}_{\mathrm{End}_{\mathbb{C}}(R)}(R^*, M)$, with $(g \cdot \varphi)(\alpha) := \rho_M(g)\bigl(\varphi(\alpha \circ \rho_R(g))\bigr)$ (which has cocycle $\beta$ because $\alpha \circ \rho_R(g)\rho_R(h) = \beta(g, h)\,\alpha \circ \rho_R(gh)$) and grading $(p_a \varphi)(\alpha) := p^M_a(\varphi(\alpha))$. Classical matrix Morita equivalence for the simple algebra $\mathrm{End}_{\mathbb{C}}(R) \cong M_n(\mathbb{C})$ (using the rank-one idempotents $E_{ii}$ and dual evaluation) shows that $(F, G)$ is a $\mathcal{B}_{G,b}$-module equivalence, with $V \triangleright F(S) = V \otimes (S \otimes R^*) \cong (V \otimes S) \otimes R^* = F(V \triangleright S)$ where $(V \otimes S)$ has tensor action (cocycle $1 \cdot \beta = \beta$) and convolution grading. Now if $A_b(R) \sim_{\mathrm{M}} Y$, composing yields a $\mathcal{B}_{G,b}$-module equivalence between $(G, \beta)$-graded projective representations and $\mathrm{Mod}_{\mathcal{B}_{G,b}}(Y)$; let $S$ correspond to $Y_Y$. Note that $S \ne 0$ (otherwise $Y \cong 0$, impossible since $A_b(R) \ne 0$), and for every $V \in \mathcal{B}_{G,b}$, the adjunction $\mathrm{Hom}_{\mathcal{B}_{G,b}}(V, \underline{\mathrm{End}}_{G,b}(S)) \xrightarrow{\sim} \mathrm{Hom}_{G,\beta,\mathrm{gr}}(V \otimes S, S)$ given by $t \mapsto (v \otimes s \mapsto t(v)(s))$ makes $\underline{\mathrm{End}}_{G,b}(S)$ represent the internal endomorphism algebra of $S$. By Lemma 2.2, $Y \cong \underline{\mathrm{End}}_{G,b}(S)$. Moreover, $\mathrm{Hom}_{\mathcal{B}_{G,b}}(\mathbf{1}, \underline{\mathrm{End}}_{G,b}(S))$ equals the algebra $\mathrm{End}_{G,\beta,\mathrm{gr}}(S)$ of $G$-equivariant, grade-preserving endomorphisms of $S$: if $S$ is irreducible this is $\mathbb{C}$ by Schur's lemma ($\mu(Y) = 1$), whereas if $S$ is reducible then Maschke's theorem splits $S = S_1 \oplus S_2$ with $S_1, S_2 \ne 0$, giving the two linearly independent projections onto $S_1$ and $S_2$ ($\mu(Y) \ge 2$).
+
+Finally, if $\beta(g, h) = c(g)c(h)c(gh)^{-1}$ is a coboundary, the one-dimensional $\beta$-representation $\mathbb{C}_c$ satisfies $A_b(\mathbb{C}_c) \cong \mathbf{1}$, and $A_b(R) \sim_{\mathrm{M}} A_b(\mathbb{C}_c) \cong \mathbf{1}$ since both module categories equal $(G, \beta)$-graded representations. Conversely, if $A_b(R) \sim_{\mathrm{M}} \mathbf{1} \cong A_b(\mathbb{C}_{\mathrm{triv}})$, then $\mathbf{1} \cong \underline{\mathrm{End}}_{G,b}(S)$ for some nonzero $(G, \beta)$-graded representation $S$, whence $(\dim_{\mathbb{C}} S)^2 = \dim_{\mathbb{C}} \mathbf{1} = 1$, so $\dim_{\mathbb{C}} S = 1$ and the scalars $\rho_S(g) = c(g)\,\mathrm{id}_S$ satisfy $\beta(g, h) = c(g)c(h)c(gh)^{-1}$.
+\end{proof}
+
+\subsection{Proof of Theorem 1.2}
+
+\begin{proof}[Proof of Theorem 1.2]
+Let $G$ be a finite group and $\beta : G \times G \to \{\pm 1\}$ a sign $2$-cocycle.
+
+\emph{Part 1.} For $b = \mathrm{true}$ ($\mathcal{B}_{G,\mathrm{true}} = \mathrm{Rep}_{\mathbb{C}}(G)$), the braiding is the vector-space flip, so an algebra isomorphism $A_{\mathrm{true}}(S) \cong A_{\mathrm{true}}(S)^{\mathrm{op}}$ is literally a $G$-equivariant unital $\mathbb{C}$-algebra anti-automorphism of $\mathrm{End}_{\mathbb{C}}(S)$. For irreducible $S$, Proposition 3.1 gives the equivalence between $A_{\mathrm{true}}(S) \cong A_{\mathrm{true}}(S)^{\mathrm{op}}$, twisted self-duality of $S$, and existence of a signed twisted bilinear form (together with an involutive anti-automorphism). For any nonzero $\beta$-representation $R$, Proposition 3.2(2) identifies connected algebras $Y \sim_{\mathrm{M}} A_{\mathrm{true}}(R)$ up to isomorphism with $A_{\mathrm{true}}(S)$ for irreducible $\beta$-representations $S$, proving the necessary and sufficient criterion. If no irreducible $\beta$-representation is twisted self-dual, then every $Y \sim_{\mathrm{M}} A_{\mathrm{true}}(R)$ with $Y \cong Y^{\mathrm{op}}$ is non-connected; since $\mathrm{id}_Y \ne 0$ forces $u_Y \ne 0$ and $\mu(Y) \ge 1$, we get $\mu(Y) \ge 2$. Conversely, pick any irreducible $\beta$-representation $S$ (by complete reducibility of $R$). Then $S^*$ is also an irreducible $\beta$-representation (since $\beta^{-1} = \beta$), and $S \not\cong S^*$ (otherwise $S$ would be twisted self-dual with $\chi = 1$). Let $Z := A_{\mathrm{true}}(S \oplus S^*)$, which is separable and satisfies $A_{\mathrm{true}}(R) \sim_{\mathrm{M}} Z$ by Proposition 3.2. By Schur's lemma and $S \not\cong S^*$, $\mu(Z) = \dim_{\mathbb{C}} \mathrm{End}_{G,\beta}(S \oplus S^*) = 1 + 0 + 0 + 1 = 2$. Moreover, the canonical evaluation pairing $B\bigl((v_1, \alpha_1), (v_2, \alpha_2)\bigr) = \alpha_1(v_2) + \alpha_2(v_1)$ on $S \oplus S^*$ is symmetric, nondegenerate, and strictly $G$-invariant:
+\begin{align*}
+B\bigl((\rho(g)v_1, \rho^*(g)\alpha_1), (\rho(g)v_2, \rho^*(g)\alpha_2)\bigr) &= \alpha_1\bigl(\rho^{\mathrm{inv}}(g)\rho(g)v_2\bigr) + \alpha_2\bigl(\rho^{\mathrm{inv}}(g)\rho(g)v_1\bigr) \\
+&= B\bigl((v_1, \alpha_1), (v_2, \alpha_2)\bigr),
+\end{align*}
+so its $B$-adjoint $\psi_B$ is an involutive $G$-equivariant unital anti-automorphism $Z \xrightarrow{\sim} Z^{\mathrm{op}}$. (Because $Z$ is concentrated in degree $1$, the exact same $Z_b = A_b(S \oplus S^*)$ satisfies $\mu(Z_b) = 2$, $Z_b \cong Z_b^{\mathrm{op}}$, and $Z_b \cong Z_b^{\mathrm{rev\text{-}op}}$ in $\mathcal{Z}(\mathrm{Vec}_G)$ as well).
+
+\emph{Part 2.} Assume $c = xyx^{-1}y^{-1} \in Z(G)$ satisfies $\beta(c, g) = \beta(g, c)$ for all $g \in G$, $c^k = 1$ for an even integer $k = 2r$, and $\prod_{j=0}^{k-1} \beta(c, c^j) = -1$ (note $k \ge 2$ since an empty product equals $+1 \ne -1$, and for $k = 2$ the product is $\beta(c, 1)\beta(c, c) = \beta(c, c)$). Note that every group homomorphism $\chi : G \to \mathbb{C}^{\times}$ obeys $\chi(c) = \chi(x)\chi(y)\chi(x)^{-1}\chi(y)^{-1} = 1$.
+
+First, let $S$ be any irreducible $\beta$-representation of $G$. For every $g \in G$, combining $\rho_S(c)\rho_S(g) = \beta(c, g)\rho_S(cg)$ with $\rho_S(g)\rho_S(c) = \beta(g, c)\rho_S(gc)$, $cg = gc$, and $\beta(c, g) = \beta(g, c)$ shows that $\rho_S(c)$ commutes with $\rho_S(g)$. By Schur's lemma, $\rho_S(c) = \omega\,\mathrm{id}_S$ for some $\omega \in \mathbb{C}$. By induction on $m \ge 0$, $\rho_S(c)^m = \bigl(\prod_{j=0}^{m-1} \beta(c, c^j)\bigr)\rho_S(c^m)$; setting $m = k$ and using $c^k = 1$, $\rho_S(1) = \mathrm{id}_S$, and $\prod_{j=0}^{k-1} \beta(c, c^j) = -1$ gives $\omega^k\,\mathrm{id}_S = -\mathrm{id}_S$, hence $\omega^k = -1$ (since $\dim_{\mathbb{C}} S > 0$). In particular $\omega \ne 0$, and $\rho_S^{\mathrm{inv}}(c) = \rho_S(c)^{-1} = \omega^{-1}\,\mathrm{id}_S$. If $S$ were twisted self-dual via $(\chi, \Phi)$, picking a nonzero vector $v \in S$ (so $\Phi(v) \ne 0$) and evaluating $\Phi(\rho_S(c)v) = \chi(c)\,(\rho_S^{\mathrm{inv}}(c))^{\mathsf{t}}\Phi(v)$ would give $\omega\,\Phi(v) = \chi(c)\omega^{-1}\,\Phi(v) = \omega^{-1}\,\Phi(v)$ (as $\chi(c) = 1$), forcing $\omega^2 = 1$ and hence $\omega^k = (\omega^2)^r = 1$, contradicting $\omega^k = -1$. Thus no irreducible $\beta$-representation of $G$ is twisted self-dual.
+
+Second, $\beta$ is not a coboundary: if $\beta(g, h) = u(g)u(h)u(gh)^{-1}$ with $u : G \to \mathbb{C}^{\times}$, then $\mathbb{C}_u$ (with $\rho(g) = u(g)\,\mathrm{id}_{\mathbb{C}}$) would be a one-dimensional irreducible $\beta$-representation, which is automatically twisted self-dual via $\chi(g) = u(g)^2$ (as $u(g)^2 u(h)^2 = \beta(g, h)^2 u(gh)^2 = u(gh)^2$), contradicting the previous paragraph. Together with $\beta^2 = 1$ and Proposition 3.2(1), this shows that $A_b(R)$ has exact Morita order $2$ in both $\mathrm{Rep}_{\mathbb{C}}(G)$ and $\mathcal{Z}(\mathrm{Vec}_G)$ for every nonzero $\beta$-representation $R$, and Part 1 rules out connected anti-automorphic representatives in $\mathrm{Rep}_{\mathbb{C}}(G)$.
+
+Third, assume in addition that $[G, G] \le \langle c \rangle$ (every commutator $g_1 g_2 g_1^{-1} g_2^{-1}$ equals $c^m$ for some $m \ge 0$), and consider $Y \sim_{\mathrm{M}} A_{\mathrm{false}}(R)$ in $\mathcal{Z}(\mathrm{Vec}_G)$. By Proposition 3.2(2), there exists a nonzero $(G, \beta)$-graded projective representation $S$ with $Y \cong \underline{\mathrm{End}}_{G,\mathrm{false}}(S) =: E$, so $\mu(Y) = \mu(E)$, and $Y$ is connected (resp. anti-automorphic, reverse anti-automorphic) if and only if $E$ is. Suppose $Y$ is connected; then $S$ is irreducible as a graded $\beta$-representation. Because $c \in Z(G)$ and $\beta(c, g) = \beta(g, c)$, $\rho_S(c)$ commutes with every $\rho_S(g)$ and also with every grading projection $p^S_x$ (as $cxc^{-1} = x$), so graded Schur's lemma gives $\rho_S(c) = \omega\,\mathrm{id}_S$ with $\omega^k = -1$ and $\rho_S^{\mathrm{inv}}(c) = \omega^{-1}\,\mathrm{id}_S$. Moreover, for every $m \ge 0$, $\rho_S(c^m) = \bigl(\prod_{j=0}^{m-1} \beta(c, c^j)\bigr)^{-1} \omega^m\,\mathrm{id}_S$ is a scalar operator, so $c^m$ acts trivially on $E$ under conjugation: $c^m \cdot f = f$ for all $f \in \mathrm{End}_{\mathbb{C}}(S)$. On the other hand, by graded irreducibility the grading support of $S$ is contained in a single conjugacy class $\mathcal{O}_{g_0} = \{t g_0 t^{-1} : t \in G\}$. For any $a \in G$ with $p^E_a(f) = \sum_{x \in G} p^S_{ax} f p^S_x \ne 0$, some summand has both $x = t_1 g_0 t_1^{-1}$ and $ax = t_2 g_0 t_2^{-1}$, whence
+\[
+a = (ax)x^{-1} = (t_2 t_1^{-1})(t_1 g_0 t_1^{-1})(t_2 t_1^{-1})^{-1}(t_1 g_0 t_1^{-1})^{-1} = c^m
+\]
+for some $m \ge 0$. Consequently, in the braided and reverse-braided opposite multiplications on $E$,
+\[
+m_{E^{\mathrm{op}}}(f_1 \otimes f_2) = \sum_{a \in G} (a \cdot f_2) \circ p^E_a(f_1) = \sum_{a \in G} f_2 \circ p^E_a(f_1) = f_2 \circ f_1,
+\]
+\[
+m_{E^{\mathrm{rev\text{-}op}}}(f_1 \otimes f_2) = \sum_{a \in G} p^E_a(f_2) \circ (a^{-1} \cdot f_1) = \sum_{a \in G} p^E_a(f_2) \circ f_1 = f_2 \circ f_1
+\]
+(using $c_{E,E}^{-1}(f_1 \otimes f_2) = \sum_{a \in G} p^E_a(f_2) \otimes (a^{-1} \cdot f_1)$ with $a = c^m$ and $a^{-1} = c^{k - (m \bmod k)}$, so $a^{-1} \cdot f_1 = f_1$). Thus both $E^{\mathrm{op}}$ and $E^{\mathrm{rev\text{-}op}}$ collapse identically to the ordinary matrix opposite algebra $\mathrm{End}_{\mathbb{C}}(S)^{\mathrm{op}}$. Any isomorphism $\psi : E \xrightarrow{\sim} E^{\mathrm{op}}$ or $\psi : E \xrightarrow{\sim} E^{\mathrm{rev\text{-}op}}$ in $\mathcal{Z}(\mathrm{Vec}_G)$ forgets its grading conservation to become a $G$-equivariant unital $\mathbb{C}$-algebra anti-automorphism of $\mathrm{End}_{\mathbb{C}}(S)$. By Proposition 3.1 (the implication $(1) \implies (2)$, which does not even require ungraded irreducibility of $S$), there exist $\chi \in \mathrm{Hom}(G, \mathbb{C}^{\times})$ and a linear isomorphism $\Phi : S \xrightarrow{\sim} S^*$ with $\Phi(\rho_S(g)v) = \chi(g)\,(\rho_S^{\mathrm{inv}}(g))^{\mathsf{t}}\Phi(v)$. Evaluating at $g = c$ yields $\omega = \chi(c)\omega^{-1} = \omega^{-1}$, giving $\omega^2 = 1$ and $\omega^k = 1 \ne -1$, a contradiction. Therefore no connected $Y \sim_{\mathrm{M}} A_{\mathrm{false}}(R)$ is isomorphic to $Y^{\mathrm{op}}$ or $Y^{\mathrm{rev\text{-}op}}$, and by Proposition 3.2(2) every $Y \sim_{\mathrm{M}} A_{\mathrm{false}}(R)$ isomorphic to $Y^{\mathrm{op}}$ or $Y^{\mathrm{rev\text{-}op}}$ corresponds to a reducible $S$ and obeys $\mu(Y) = \mu(E) \ge 2$. Finally, $Z_{\mathrm{false}} = A_{\mathrm{false}}(S_0 \oplus S_0^*)$ for any ungraded irreducible $\beta$-representation $S_0$ is separable and achieves $\mu(Z_{\mathrm{false}}) = 2$ with $Z_{\mathrm{false}} \cong Z_{\mathrm{false}}^{\mathrm{op}}$ and $Z_{\mathrm{false}} \cong Z_{\mathrm{false}}^{\mathrm{rev\text{-}op}}$.
+\end{proof}
+
+\begin{remark}
+The proof above explains cleanly why $X_2 \in \mathrm{Alg}(\mathcal{Z}(\mathrm{Vec}_{K_{32}}))$ remains obstructed even on non-central flux sectors such as $g_0 = (1, 0, 0)$, where $\mathcal{O}_{g_0} = \{(1, 0, 0), (1, 0, 1)\}$ has abelian stabilizer $H_0 = C_{K_{32}}(g_0) = \{(a, 2b', d)\}$ of order $16$. Because $H_0$ carries the character $\chi_0(a, 2b', d) = (-1)^{\widetilde{d}}$ with $\chi_0(c) = -1$, the degree-$1$ subalgebra $E_1 \cong M_2(\mathbb{C}) \times M_2(\mathbb{C})$ of $E = \underline{\mathrm{End}}_{K_{32},\mathrm{false}}(S)$ (for $S = \mathrm{Ind}_{H_0}^{K_{32}}(R_0)$ of dimension $4$) does admit a $K_{32}$-equivariant unital anti-automorphism. However, the full connected algebra $E \cong M_4(\mathbb{C})$ is graded over $\mathcal{O}_{g_0}\mathcal{O}_{g_0}^{-1} = \{1, c\} = [K_{32}, K_{32}]$, where $c$ acts trivially on $E$, so both $E^{\mathrm{op}}$ and $E^{\mathrm{rev\text{-}op}}$ equal $M_4(\mathbb{C})^{\mathrm{op}}$ and Skolem--Noether forces a global character $\chi \in \mathrm{Hom}(K_{32}, \mathbb{C}^{\times})$ with $\chi(c) = -1$, which does not exist. In $K_{512}$ (Theorem 1.3), every centralizer $H = C_{K_{512}}(g)$ already contains $c$ in $[H, H]$, obstructing even the degree-$1$ slice $E_1$ on all $512$ sectors simultaneously.
+\end{remark}
+
+\section{The Heisenberg Family $K(k)$, the Order-$32$ Witness $K_{32}$, and the Uniform Group $K_{512}$}
+
+\subsection{Group structure and sign cocycle of $K(k)$}
+
+Fix an integer $k \ge 1$. On $K(k) = (\mathbb{Z}/2k\mathbb{Z}) \times (\mathbb{Z}/2k\mathbb{Z}) \times (\mathbb{Z}/k\mathbb{Z})$, immediately $|K(k)| = (2k)(2k)k = 4k^3$. For $x \in \mathbb{Z}/2k\mathbb{Z}$, write $\widetilde{x} \in \{0, \dots, 2k - 1\}$ for its least nonnegative representative, and note that $\widetilde{x + y} \equiv \widetilde{x} + \widetilde{y} \pmod{2k}$, hence also modulo $k$ (since $k \mid 2k$). Therefore the multiplication
+\[
+(a_1, b_1, d_1) \cdot (a_2, b_2, d_2) = \bigl(a_1 + a_2,\; b_1 + b_2,\; d_1 + d_2 + (\widetilde{a}_1 \widetilde{b}_2 \bmod k)\bigr)
+\]
+is associative with identity $1 = (0, 0, 0)$ and inverse $(a, b, d)^{-1} = (-a, -b, -d + (\widetilde{a}\widetilde{b} \bmod k))$.
+
+Conceptually, $K(k)$ is the quotient of the finite Heisenberg group $\mathrm{Heis}(\mathbb{Z}/2k\mathbb{Z}) = (\mathbb{Z}/2k\mathbb{Z})^3$ (with multiplication $(a_1, b_1, D_1)(a_2, b_2, D_2) = (a_1 + a_2, b_1 + b_2, D_1 + D_2 + a_1 b_2)$) by its order-$2$ central subgroup $\langle (0, 0, k) \rangle \cong \mathbb{Z}/2\mathbb{Z}$. Define the canonical section $\mathfrak{s} : K(k) \to \mathrm{Heis}(\mathbb{Z}/2k\mathbb{Z})$ by $\mathfrak{s}(a, b, d) = (a, b, \widetilde{d} \bmod 2k)$, where $\widetilde{d} \in \{0, \dots, k - 1\}$. For $p = (a_1, b_1, d_1)$ and $q = (a_2, b_2, d_2)$ in $K(k)$, write $N(p, q) := \widetilde{d}_1 + \widetilde{d}_2 + \widetilde{a}_1 \widetilde{b}_2 \in \mathbb{N}$ and let $N(p, q) \bmod 2k = q_{p,q} \cdot k + r_{p,q}$ with $q_{p,q} \in \{0, 1\}$ and $r_{p,q} = N(p, q) \bmod k = \widetilde{(pq)_d} \in \{0, \dots, k - 1\}$. Then in $\mathrm{Heis}(\mathbb{Z}/2k\mathbb{Z})$,
+\[
+\mathfrak{s}(p)\,\mathfrak{s}(q) = (0, 0, q_{p,q} k) \cdot \mathfrak{s}(pq), \qquad \beta_k(p, q) = (-1)^{q_{p,q}} \in \{+1, -1\}.
+\]
+Because $(0, 0, k)$ is central of order $2$ in $\mathrm{Heis}(\mathbb{Z}/2k\mathbb{Z})$, associativity $(\mathfrak{s}(p)\mathfrak{s}(q))\mathfrak{s}(t) = \mathfrak{s}(p)(\mathfrak{s}(q)\mathfrak{s}(t))$ immediately yields $q_{p,q} + q_{pq,t} \equiv q_{q,t} + q_{p,qt} \pmod 2$, so $\beta_k(p, q)\beta_k(pq, t) = \beta_k(q, t)\beta_k(p, qt)$, and for $p = 1$ (resp. $q = 1$) we have $N(1, q) = \widetilde{d}_2 < k$ (resp. $N(p, 1) = \widetilde{d}_1 < k$), so $\beta_k(1, q) = \beta_k(p, 1) = 1$. Thus $\beta_k$ is a normalized sign $2$-cocycle on $K(k)$ for every $k \ge 1$.
+
+\begin{lemma}[Commutators, central involution, and non-coboundary property of $\beta_k$]\label{lem:4.1}
+Let $k \ge 1$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For all $p = (a_1, b_1, d_1)$ and $q = (a_2, b_2, d_2)$ in $K(k)$, $[p, q] = pqp^{-1}q^{-1} = (0, 0, (\widetilde{a}_1\widetilde{b}_2 - \widetilde{a}_2\widetilde{b}_1) \bmod k)$. Thus $[K(k), K(k)] = \{(0, 0, d) : d \in \mathbb{Z}/k\mathbb{Z}\} \le Z(K(k))$, generated by $c_k = (0, 0, 1) = [(1, 0, 0), (0, 1, 0)]$, and every central element $z = (0, 0, d)$ is $\beta_k$-regular: $\beta_k(z, g) = \beta_k(g, z)$ for all $g \in K(k)$.
+\item The cocycle $\beta_k$ is never a coboundary on $K(k)$.
+\item When $k = 2m$ is even ($m \ge 1$), the element $c := c_k^m = (0, 0, m)$ lies in $Z(K(k)) \cap [K(k), K(k)]$ and satisfies $c^2 = 1$, $\beta_k(c, c) = -1$, and $\beta_k(c, g) = \beta_k(g, c)$ for all $g \in K(k)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In (1), direct expansion gives $[p, q] = (0, 0, (\widetilde{a}_1\widetilde{b}_2 - \widetilde{a}_2\widetilde{b}_1) \bmod k)$ (and for $k = 1$, $\mathbb{Z}/1\mathbb{Z} = \{0\}$). For $z = (0, 0, d)$ and $g = (a, b, d')$, $N(z, g) = \widetilde{d} + \widetilde{d}' = N(g, z)$, so $z \in Z(K(k))$ and $\beta_k(z, g) = \beta_k(g, z)$.
+
+For (2), take $x = (1, 0, 0)$ and $y = (0, 1, 0)$. Observe that for $k = 1$, $x = (1, 0, 0)$ and $y = (0, 1, 0)$ commute in $K(1) \cong (\mathbb{Z}/2\mathbb{Z})^2$, whereas $N(x, y) = 1 \equiv 1 \pmod 2$ gives $\beta_1(x, y) = -1$ and $N(y, x) = 0$ gives $\beta_1(y, x) = +1$, so $\beta_1(x, y) \ne \beta_1(y, x)$ cannot be a coboundary. For general $k \ge 1$, compute in $\mathrm{Heis}(\mathbb{Z}/2k\mathbb{Z})$ that $[\mathfrak{s}(x), \mathfrak{s}(y)] = (0, 0, 1)$, so $[\mathfrak{s}(x), \mathfrak{s}(y)]^k = (0, 0, k) \ne 1$. If $\beta_k(p, q) = u(p)u(q)u(pq)^{-1}$ were a coboundary, then $\chi(a, b, D) := (-1)^{\lfloor D/k \rfloor} u(a, b, D \bmod k)$ (more cleanly, $\chi(\varepsilon \cdot \mathfrak{s}(p)) := \varepsilon \cdot u(p)$ for $\varepsilon \in \{\pm 1\}$ identified with $\langle (0, 0, k) \rangle$) would be a group homomorphism $\mathrm{Heis}(\mathbb{Z}/2k\mathbb{Z}) \to \mathbb{C}^{\times}$, forcing $\chi(0, 0, 1) = \chi([\mathfrak{s}(x), \mathfrak{s}(y)]) = 1$ and hence $-u(1) = \chi(0, 0, k) = \chi(0, 0, 1)^k = 1$, contradicting $u(1) = \beta_k(1, 1) = 1$.
+
+For (3), when $k = 2m$ ($m \ge 1$), $c = (0, 0, m) = [(1, 0, 0), (0, m, 0)] = c_k^m \in Z(K(k)) \cap [K(k), K(k)]$ has $c^2 = (0, 0, 2m \bmod 2m) = 1$, $\widetilde{m} = m$, and $N(c, c) = 2m = k$, so $N(c, c) \bmod 2k = k \ge k$, giving $\beta_k(c, c) = -1$.
+\end{proof}
+
+\subsection{Proof of Theorem 1.4 (Heisenberg parity dichotomy)}
+
+\begin{proof}[Proof of Theorem 1.4]
+Let $k \ge 1$. By Lemma 4.1(2), $\beta_k$ is a non-coboundary sign $2$-cocycle on $K(k)$ of order $4k^3$.
+
+Case 1: $k = 2m$ is even ($m \ge 1$). Let $\zeta := e^{\pi i / k} \in \mathbb{C}^{\times}$, so $\zeta^k = e^{\pi i} = -1$, $\zeta^{2k} = 1$, and $\zeta^r \ne 1$ for $0 < r < 2k$. Define the Schr\"odinger representation $R_{k,+}$ on $V = \mathbb{C}^{\mathbb{Z}/2k\mathbb{Z}}$ ($\dim_{\mathbb{C}} V = 2k$) by
+\[
+\bigl(\rho_+(a, b, d) f\bigr)(x) := \zeta^{\widetilde{d} + \widetilde{b}\,\widetilde{x}}\, f(x + a) \qquad (x \in \mathbb{Z}/2k\mathbb{Z}).
+\]
+Clearly $\rho_+(0, 0, 0) = \mathrm{id}_V$. For $p = (a_1, b_1, d_1)$ and $q = (a_2, b_2, d_2)$,
+\[
+\bigl(\rho_+(p)\rho_+(q) f\bigr)(x) = \zeta^{\widetilde{d}_1 + \widetilde{b}_1\widetilde{x}}\,\zeta^{\widetilde{d}_2 + \widetilde{b}_2\widetilde{x + a_1}}\, f(x + a_1 + a_2).
+\]
+Since $\widetilde{x + a_1} \equiv \widetilde{x} + \widetilde{a}_1 \pmod{2k}$ and $\zeta^{2k} = 1$, the exponent reduces modulo $2k$ to $(\widetilde{d}_1 + \widetilde{d}_2 + \widetilde{a}_1\widetilde{b}_2) + (\widetilde{b}_1 + \widetilde{b}_2)\widetilde{x} \equiv q_{p,q} k + \widetilde{(pq)_d} + \widetilde{b_1 + b_2}\,\widetilde{x} \pmod{2k}$, and since $\zeta^{q_{p,q} k} = (-1)^{q_{p,q}} = \beta_k(p, q)$ we obtain $\rho_+(p)\rho_+(q) = \beta_k(p, q)\rho_+(pq)$. (Replacing $\zeta$ by $\zeta^{-1}$ gives the conjugate representation $R_{k,-}$).
+
+To prove irreducibility of $R_{k,+}$, let $W \le V$ be a nonzero invariant subspace and pick $0 \ne f \in W$ and $x_0 \in \mathbb{Z}/2k\mathbb{Z}$ with $f(x_0) \ne 0$. By discrete Fourier orthogonality on $\mathbb{Z}/2k\mathbb{Z}$, for every $x \in \mathbb{Z}/2k\mathbb{Z}$,
+\[
+\sum_{b \in \mathbb{Z}/2k\mathbb{Z}} \zeta^{-\widetilde{b}\widetilde{x}_0} \bigl(\rho_+(0, b, 0) f\bigr)(x) = f(x) \sum_{j=0}^{2k-1} \bigl(\zeta^{\widetilde{x} - \widetilde{x}_0}\bigr)^j = \begin{cases} 2k\,f(x_0) & \text{if } x = x_0, \\ 0 & \text{if } x \ne x_0, \end{cases}
+\]
+because for $x \ne x_0$ the ratio $w = \zeta^{\widetilde{x} - \widetilde{x}_0}$ satisfies $w^{2k} = 1$ and $w \ne 1$, so $(w - 1)\sum_{j=0}^{2k-1} w^j = w^{2k} - 1 = 0$. Dividing by $2k\,f(x_0) \ne 0$ shows that the delta function $\delta_{x_0}$ lies in $W$; applying the shifts $\rho_+(x_0 - y, 0, 0)$ shows $\delta_y \in W$ for every $y \in \mathbb{Z}/2k\mathbb{Z}$, hence $W = V$.
+
+Now set $X_{\mathrm{r}} = A_{\mathrm{true}}(R_{k,+}) \in \mathrm{Alg}(\mathrm{Rep}_{\mathbb{C}}(K(k)))$ and $X_{\mathrm{d}} = A_{\mathrm{false}}(R_{k,+}) \in \mathrm{Alg}(\mathcal{Z}(\mathrm{Vec}_{K(k)}))$. Both are connected (since $R_{k,+}$ is irreducible), separable, and Azumaya of exact Morita order $2$ (Proposition 3.2 and Lemma 4.1(2)). Moreover, $K(k)$ satisfies all hypotheses of Theorem 1.2(2) with $c = c_k = (0, 0, 1) = [(1, 0, 0), (0, 1, 0)] \in Z(K(k)) \cap [K(k), K(k)]$: $c_k$ is $\beta_k$-regular of even order $k = 2m$, the product $\prod_{j=0}^{k-1} \beta_k(c_k, c_k^j)$ equals $-1$ (since $N(c_k, c_k^j) = 1 + j$ lies in $\{1, \dots, k - 1\}$ for $0 \le j \le k - 2$ and equals $k$ for $j = k - 1$), and $[K(k), K(k)] = \langle c_k \rangle$ (Lemma 4.1(1)), with $K(k) \ne \{1\}$ making $\mathcal{Z}(\mathrm{Vec}_{K(k)})$ nondegenerate and non-symmetric. Theorem 1.2(2) therefore establishes all conclusions of Theorem 1.4(1), including the nonexistence of any connected anti-automorphic (or reverse anti-automorphic) $Y$ in the Morita class and the sharp minimum unit multiplicity $2$ attained by $A_b(R_{k,+} \oplus R_{k,-})$.
+
+Case 2: $k = 2m + 1$ is odd ($m \ge 0$). Define a two-dimensional Pauli representation $P_k$ on $\mathbb{C}^2$ using the standard Pauli matrices
+\[
+\sigma_X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad \sigma_Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad \rho(a, b, d) := (-1)^{\widetilde{d}}\,\sigma_X^{\widetilde{b}}\,\sigma_Z^{\widetilde{a}}.
+\]
+Since $\sigma_X^2 = \sigma_Z^2 = I_2$ and $\sigma_Z \sigma_X = -\sigma_X \sigma_Z$, we have $\sigma_Z^r \sigma_X^s = (-1)^{rs}\sigma_X^s\sigma_Z^r$ for all $r, s \in \mathbb{N}$. For $p = (a_1, b_1, d_1)$ and $q = (a_2, b_2, d_2)$, because $2k$ is even we have $\widetilde{a_1 + a_2} \equiv \widetilde{a}_1 + \widetilde{a}_2 \pmod 2$ and $\widetilde{b_1 + b_2} \equiv \widetilde{b}_1 + \widetilde{b}_2 \pmod 2$, whence
+\[
+\rho(p)\rho(q) = (-1)^{\widetilde{d}_1 + \widetilde{d}_2 + \widetilde{a}_1\widetilde{b}_2}\,\sigma_X^{\widetilde{b_1 + b_2}}\,\sigma_Z^{\widetilde{a_1 + a_2}} = (-1)^{N(p,q) - \widetilde{(pq)_d}}\,\rho(pq).
+\]
+Writing $N(p, q) = 2k \cdot t + q_{p,q} k + \widetilde{(pq)_d}$ with $q_{p,q} \in \{0, 1\}$, we obtain $N(p, q) - \widetilde{(pq)_d} = 2kt + q_{p,q} k \equiv q_{p,q} \pmod 2$ because $2k$ is even and $k = 2m + 1$ is odd. Therefore $(-1)^{N(p,q) - \widetilde{(pq)_d}} = (-1)^{q_{p,q}} = \beta_k(p, q)$, proving that $P_k$ is a $\beta_k$-projective representation of $K(k)$. (Here oddness of $k$ enters decisively: $c_k = (0, 0, 1)$ acts as $-I_2$, so $\rho(c_k)^k = (-1)^k I_2 = -I_2 = \bigl(\prod_{j=0}^{k-1} \beta_k(c_k, c_k^j)\bigr)\rho(1)$).
+
+Irreducibility of $P_k$ is immediate because $\rho(1, 0, 0) = \sigma_Z$ and $\rho(0, 1, 0) = \sigma_X$ generate $M_2(\mathbb{C})$ (any nonzero invariant subspace splits into $\sigma_Z$-eigenspaces among $\mathbb{C} e_1$ and $\mathbb{C} e_2$, which are interchanged by $\sigma_X$). Moreover, the standard symmetric bilinear form $B(u, v) = u_1 v_1 + u_2 v_2$ on $\mathbb{C}^2$ is nondegenerate and strictly preserved by $P_k$ with $\chi = 1$ and $\varepsilon = +1$: since $\sigma_X^{\mathsf{t}} \sigma_X = \sigma_Z^{\mathsf{t}} \sigma_Z = I_2$ and $((-1)^{\widetilde{d}})^2 = 1$, one has $B(\rho(g)u, \rho(g)v) = B(u, v)$ for every $g \in K(k)$. Thus $X_b = A_b(P_k)$ is connected, separable, Azumaya, of exact Morita order $2$, and satisfies $X_b \cong X_b^{\mathrm{op}}$ and $X_b \cong X_b^{\mathrm{rev\text{-}op}}$ via ordinary matrix transposition $M \mapsto M^{\mathsf{t}}$ in both $\mathrm{Rep}_{\mathbb{C}}(K(k))$ and $\mathcal{Z}(\mathrm{Vec}_{K(k)})$.
+\end{proof}
+
+\subsection{Proof of Theorem 1.1 (exact ranks for $K_{32}$)}
+
+\begin{proof}[Proof of Theorem 1.1]
+Specialize Theorem 1.4(1) to the even parameter $k = 2$, where $K(2) = K_{32}$ has order $4 \cdot 2^3 = 32$, $\zeta = e^{\pi i / 2} = i$, and $R_+ = R_{2,+}$ is the four-dimensional irreducible Schr\"odinger $\beta_2$-representation on $\mathbb{C}^{\mathbb{Z}/4\mathbb{Z}}$. Every assertion of Theorem 1.1(1) and (2) is immediate except the exact ranks $\mathrm{rk}(\mathrm{Rep}_{\mathbb{C}}(K_{32})) = 20$ and $\mathrm{rk}(\mathcal{Z}(\mathrm{Vec}_{K_{32}})) = 352$ (note also that the nondegeneracy of $\mathcal{Z}(\mathrm{Vec}_{K_{32}})$ holds unconditionally by Section 3.2).
+
+For $p = (a, b, d)$ and $q = (x, y, z)$ in $K_{32}$, Lemma 4.1(1) gives $[p, q] = (0, 0, \overline{ay - bx})$ in $\mathbb{Z}/2\mathbb{Z}$. Hence:
+
+\begin{itemize}[leftmargin=1.8em]
+\item If $a \in \{0, 2\}$ and $b \in \{0, 2\}$ ($2 \cdot 2 \cdot 2 = 8$ elements), then $\overline{ay - bx} = 0$ for all $x, y$, so $p \in Z(K_{32})$ forms a singleton conjugacy class $\{p\}$ and $|C_{K_{32}}(p)| = 32$.
+\item Otherwise ($32 - 8 = 24$ elements), at least one of $a, b$ is odd, so $(x, y) \mapsto \overline{ay - bx}$ is a nonzero (hence surjective) homomorphism $(\mathbb{Z}/4\mathbb{Z})^2 \to \mathbb{Z}/2\mathbb{Z}$; thus the conjugacy class of $p$ is $\{p, pc\} = \{(a, b, 0), (a, b, 1)\}$ of size $2$, and $|C_{K_{32}}(p)| = 16$. Moreover, $C_{K_{32}}(p)$ is \emph{abelian}: reducing $(a, b)$ and any two elements $(x_1, y_1, z_1), (x_2, y_2, z_2) \in C_{K_{32}}(p)$ modulo $2$ puts both $(\overline{x}_1, \overline{y}_1)$ and $(\overline{x}_2, \overline{y}_2)$ in the one-dimensional subspace $\mathbb{F}_2 \cdot (\overline{a}, \overline{b}) \subset \mathbb{F}_2^2$, whence $\overline{x_1 y_2 - x_2 y_1} = 0$ and $[(x_1, y_1, z_1), (x_2, y_2, z_2)] = 1$.
+\end{itemize}
+
+Therefore the number of conjugacy classes of $K_{32}$ is $8 + 24/2 = 20$, giving $\mathrm{rk}(\mathrm{Rep}_{\mathbb{C}}(K_{32})) = 20$ (corresponding to $16$ one-dimensional representations of $K_{32}/[K_{32}, K_{32}] \cong (\mathbb{Z}/4\mathbb{Z})^2$ and $4$ two-dimensional irreducible representations with $c \mapsto -I_2$, satisfying $16 \cdot 1^2 + 4 \cdot 2^2 = 32$). For the Drinfeld center, each of the $8$ central classes $p \in Z(K_{32})$ has $C_{K_{32}}(p) = K_{32}$ with $20$ conjugacy classes, while each of the $12$ non-central classes $[p]$ has abelian centralizer $C_{K_{32}}(p)$ of order $16$ with $16$ singleton conjugacy classes, giving
+\[
+\mathrm{rk}\bigl(\mathcal{Z}(\mathrm{Vec}_{K_{32}})\bigr) = 8 \cdot 20 + 12 \cdot 16 = 160 + 192 = 352
+\]
+(equivalently, via Burnside's lemma on commuting pairs, $\frac{1}{32}\sum_{p, q : pq = qp} |C_{K_{32}}(p) \cap C_{K_{32}}(q)| = 352$).
+\end{proof}
+
+\subsection{Proof of Theorem 1.3 (uniform centralizer obstruction in $K_{512}$)}
+
+\begin{proof}[Proof of Theorem 1.3]
+On $K_{512} = (\mathbb{Z}/4\mathbb{Z})^4 \times (\mathbb{Z}/2\mathbb{Z})$ ($|K_{512}| = 4^4 \cdot 2 = 512$), the exact same section calculation into the two-mode mod-$4$ Heisenberg group (replacing $\widetilde{a}_1\widetilde{b}_2$ by $\widetilde{a}_1\widetilde{b}_2 + \widetilde{u}_1\widetilde{v}_2$) shows that $K_{512}$ is a group, that $\beta_{512}$ is a normalized sign $2$-cocycle, and that the commutator of $p = (a_1, b_1, u_1, v_1, d_1)$ and $q = (a_2, b_2, u_2, v_2, d_2)$ is
+\[
+[p, q] = \bigl(0, 0, 0, 0, \omega(\overline{p}, \overline{q})\bigr), \qquad \omega\bigl((a_1, b_1, u_1, v_1), (a_2, b_2, u_2, v_2)\bigr) = \overline{a_1 b_2 - a_2 b_1 + u_1 v_2 - u_2 v_1} \in \mathbb{F}_2.
+\]
+The central involution $c = (0, 0, 0, 0, 1)$ satisfies $c^2 = 1$, $\beta_{512}(c, c) = -1$ (since $(1 + 1) \bmod 4 = 2 \ge 2$), and $\beta_{512}(c, g) = \beta_{512}(g, c)$ for all $g \in K_{512}$.
+
+Now let $g = (a, b, u, v, d) \in K_{512}$ be \emph{arbitrary}. Because the symplectic space $(\mathbb{F}_2^4, \omega) = \mathbb{F}_2^2 \perp \mathbb{F}_2^2$ is the orthogonal direct sum of two hyperbolic planes, at least one of the two pairs distinguishes a hyperbolic plane commuting with $g$, or if both $(\overline{a}, \overline{b}) \ne (0, 0)$ and $(\overline{u}, \overline{v}) \ne (0, 0)$ we can still find $x, y \in C_{K_{512}}(g)$ with $[x, y] = c$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item If $(\overline{a}, \overline{b}) = (0, 0)$, then $x = (1, 0, 0, 0, 0)$ and $y = (0, 1, 0, 0, 0)$ both commute with $g$ (their first-plane pairing with $(\overline{a}, \overline{b}) = (0, 0)$ vanishes, and their second-plane coordinates are $0$), and $[x, y] = (0, 0, 0, 0, 1) = c$.
+\item If $(\overline{a}, \overline{b}) \ne (0, 0)$ and $(\overline{u}, \overline{v}) = (0, 0)$, then $x = (0, 0, 1, 0, 0)$ and $y = (0, 0, 0, 1, 0)$ both commute with $g$ and satisfy $[x, y] = c$.
+\item If $(\overline{a}, \overline{b}) \ne (0, 0)$ and $(\overline{u}, \overline{v}) \ne (0, 0)$, pick $(a', b') \in \{0, 1\}^2$ with $\overline{a b' - b a'} = 1$ and $(u', v') \in \{0, 1\}^2$ with $\overline{u v' - v u'} = 1$. Then $x := (a', b', u', v', 0)$ commutes with $g$ because $\omega(\overline{g}, \overline{x}) = 1 + 1 = 0 \in \mathbb{F}_2$, and $y := (a, b, 0, 0, 0)$ commutes with $g$ because $\omega(\overline{g}, \overline{y}) = \overline{ab - ba} = 0$, while $[y, x] = (0, 0, 0, 0, \overline{ab' - ba'}) = (0, 0, 0, 0, 1) = c$.
+\end{itemize}
+
+(Geometrically, for any vector $w \in \mathbb{F}_2^4$, the orthogonal complement $w^{\perp}$ has dimension $\ge 3 > 2$, so $\omega|_{w^{\perp}}$ cannot be identically zero since $\omega$ is nondegenerate). Thus $c \in Z(H) \cap [H, H]$ for \emph{every} centralizer $H = C_{K_{512}}(g)$ ($g \in K_{512}$). By Theorem 1.2(2) applied to $(H, \beta_{512}|_H)$, $\beta_{512}|_H$ is not a coboundary and has no irreducible twisted self-dual representation. Taking the $16$-dimensional two-mode Schr\"odinger representation $R_{512}$ on $\mathbb{C}^{(\mathbb{Z}/4\mathbb{Z})^2}$,
+\[
+\bigl(R_{512}(a, b, u, v, d) f\bigr)(x, y) = i^{\widetilde{d} + \widetilde{b}\widetilde{x} + \widetilde{v}\widetilde{y}}\, f(x + a, y + u)
+\]
+(which is nonzero; and in fact irreducible by two-dimensional $\mathbb{Z}/4\mathbb{Z}$ Fourier inversion), Theorem 1.2(2) gives the connected, separable, Azumaya order-$2$ class $[A_{\mathrm{false}}(R_{512})]$ in the nondegenerate non-symmetric category $\mathcal{Z}(\mathrm{Vec}_{K_{512}})$ with no connected braided or reverse-braided anti-automorphic representative (and in addition no sector whose degree-$1$ slice $Y_1$ admits a $K_{512}$-equivariant anti-automorphism).
+
+Finally, in $K_{32}$ let $g_0 = (1, 0, 0)$. As noted in Section 4.3, $H_0 = C_{K_{32}}(g_0) = \{(a, b, d) \in K_{32} : b \in \{0, 2\}\}$ is an abelian subgroup of order $4 \cdot 2 \cdot 2 = 16$. Choosing any irreducible $\beta_2|_{H_0}$-representation $R_0$ (explicitly, the two-dimensional representation on $\mathbb{C}^{\mathbb{Z}/2\mathbb{Z}}$ obtained by restricting the character-block decomposition of $R_+$, or directly by Theorem 1.6(1) applied to the finite abelian group $H_0$), $R_0$ is twisted self-dual (via $\chi_0(a, 2b', d) = (-1)^{\widetilde{d}} \in \mathrm{Hom}(H_0, \mathbb{C}^{\times})$, which satisfies $\chi_0(c) = -1$).
+\end{proof}
+
+\section{Sharp Order-$32$ Minimality and Automatic Anti-Automorphicity Regimes}
+
+\subsection{Abelian extension lemma and proof of Theorem 1.6(1)}
+
+We first treat arbitrary finite abelian groups, which also supplies one of the key inputs to the $\lvert G \rvert < 32$ classification.
+
+\begin{lemma}[Character extension and symmetric cocycle splitting on finite abelian groups]\label{lem:5.1}
+Let $A$ be a finite abelian group.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every subgroup $H \le A$ and homomorphism $\chi_0 : H \to \mathbb{C}^{\times}$, there exists a homomorphism $\chi : A \to \mathbb{C}^{\times}$ with $\chi|_H = \chi_0$.
+\item Every normalized symmetric $2$-cocycle $\beta : A \times A \to \mathbb{C}^{\times}$ ($\beta(x, y) = \beta(y, x)$ for all $x, y \in A$) is a coboundary.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), choose a subgroup $K \le A$ of maximal cardinality equipped with a homomorphism $\chi_K : K \to \mathbb{C}^{\times}$ extending $\chi_0$. If $K \ne A$, pick $a \in A \setminus K$ and let $m \ge 2$ be the smallest positive integer with $a^m \in K$. Since $\mathbb{C}$ is algebraically closed, there exists $\zeta \in \mathbb{C}^{\times}$ with $\zeta^m = \chi_K(a^m)$. Defining $\widetilde{\chi}(k a^r) := \chi_K(k) \zeta^r$ on $K\langle a \rangle$ ($k \in K$, $r \in \mathbb{Z}$) is well defined because $k_1 a^{r_1} = k_2 a^{r_2}$ with $r_1 \ge r_2$ implies $a^{r_1 - r_2} = k_1^{-1} k_2 \in K$, hence $m \mid (r_1 - r_2)$ (by division algorithm and minimality of $m$), and writing $r_1 - r_2 = qm$ gives $\zeta^{r_1 - r_2} = \chi_K(a^m)^q = \chi_K(k_1^{-1}k_2)$. Clearly $\widetilde{\chi}$ is a homomorphism strictly extending $\chi_K$, contradicting maximality of $|K|$.
+
+For (2), because $\beta$ is symmetric and $A$ is abelian, the central extension $E = \mathbb{C}^{\times} \times_{\beta} A$ with multiplication $(z_1, a_1)(z_2, a_2) = (z_1 z_2 \beta(a_1, a_2), a_1 a_2)$ is an \emph{abelian} group. By the same one-step root-extraction induction along subgroups $K \le A$ (choosing a maximal $(K, u_K)$ with $\beta(x, y) = u_K(x)u_K(y)u_K(xy)^{-1}$ on $K$, picking $a \in A \setminus K$ with minimal $m \ge 2$ such that $a^m \in K$, taking $\zeta \in \mathbb{C}^{\times}$ with $\zeta^m = u_K(a^m)\prod_{j=0}^{m-1} \beta(a^j, a)$ so that $(\zeta^{-1}, a)^m = (u_K(a^m)^{-1}, a^m)$ in the abelian group $E$, and setting $u(k a^r)$ from the resulting splitting homomorphism $K\langle a \rangle \to E$), $\beta$ splits on all of $A$.
+\end{proof}
+
+\begin{proposition}[Automatic twisted self-duality for finite abelian groups]\label{pro:5.2}
+Let $A$ be a finite abelian group and let $\beta : A \times A \to \{+1, -1\}$ be a sign $2$-cocycle. Then every irreducible $\beta$-representation $(V, \rho)$ of $A$ is twisted self-dual.
+\end{proposition}
+
+\begin{proof}
+Define the alternating bicharacter $\omega_{\beta} : A \times A \to \mathbb{C}^{\times}$ by $\omega_{\beta}(x, y) := \beta(x, y)\beta(y, x)^{-1}$, which equals $\beta(x, y)\beta(y, x) \in \{+1, -1\}$. Direct application of the cocycle identity gives $\omega_{\beta}(x_1 x_2, y) =\allowbreak \omega_{\beta}(x_1, y)\omega_{\beta}(x_2, y)$ and $\omega_{\beta}(x, x) = 1$, and $\rho(x)\rho(y) = \omega_{\beta}(x, y)\rho(y)\rho(x)$. Let
+\[
+Z_{\beta} := \{z \in A : \omega_{\beta}(z, a) = 1 \text{ for all } a \in A\} \le A
+\]
+be the radical ($\beta$-center) of $\omega_{\beta}$. For every $z \in Z_{\beta}$, $\rho(z)$ commutes with $\rho(a)$ for all $a \in A$, so by Schur's lemma $\rho(z) = \lambda(z)\,\mathrm{id}_V$ for a unique scalar $\lambda(z) \in \mathbb{C}^{\times}$ satisfying $\lambda(z_1)\lambda(z_2) = \beta(z_1, z_2)\lambda(z_1 z_2)$ and $\lambda(1) = 1$. Similarly, on the irreducible dual $\beta$-representation $(V^*, \rho^*)$, each $z \in Z_{\beta}$ acts as $\lambda^*(z)\,\mathrm{id}_{V^*}$ with $\lambda^*(z) = \beta(z, z^{-1})^{-1}\lambda(z^{-1}) = \lambda(z)^{-1}$ (since $\lambda(z)\lambda(z^{-1}) = \beta(z, z^{-1})\lambda(1) = \beta(z, z^{-1})$).
+
+Now set $\chi_0(z) := \lambda(z)^2$ for $z \in Z_{\beta}$. Because $\beta(z_1, z_2)^2 = 1$, we have
+\[
+\chi_0(z_1)\chi_0(z_2) = \lambda(z_1)^2 \lambda(z_2)^2 = \beta(z_1, z_2)^2 \lambda(z_1 z_2)^2 = \chi_0(z_1 z_2),
+\]
+so $\chi_0 : Z_{\beta} \to \mathbb{C}^{\times}$ is a group homomorphism, and $\chi_0(z)\lambda^*(z) = \lambda(z)^2 \lambda(z)^{-1} = \lambda(z)$ for all $z \in Z_{\beta}$. By Lemma 5.1(1), extend $\chi_0$ to a homomorphism $\chi : A \to \mathbb{C}^{\times}$, and form the irreducible $\beta$-representation $W := \chi \otimes V^*$ (same space $V^*$ with $\rho_W(a) = \chi(a)\rho^*(a)$). Then $V$ and $W$ are two irreducible $\beta$-representations of $A$ with the \emph{same} central character $\lambda$ on $Z_{\beta}$; hence they are isomorphic. Indeed, consider the linear representation $\mathrm{Hom}_{\mathbb{C}}(W, V)$ with conjugation action $a \cdot T := \rho(a) \circ T \circ \rho_W^{\mathrm{inv}}(a)$, or directly average over $A$: for every $a \in A \setminus Z_{\beta}$, there exists $b \in A$ with $\omega_{\beta}(a, b) = -1$, so taking traces in $\rho(b)\rho(a)\rho^{\mathrm{inv}}(b) = \omega_{\beta}(b, a)\rho(a) = -\rho(a)$ gives $\mathrm{tr}(\rho(a)) = 0$ and likewise $\mathrm{tr}(\rho_W(a)) = 0$. Therefore the Schur-averaged intertwining operator $P_T := \frac{1}{|A|}\sum_{a \in A} \rho(a) \circ T \circ \rho_W^{\mathrm{inv}}(a)$ has trace (summed over rank-one $T = v \otimes \xi$) determined by
+\[
+\frac{1}{|A|}\sum_{a \in A} \mathrm{tr}\bigl(\rho(a)\bigr)\,\mathrm{tr}\bigl(\rho_W^{\mathrm{inv}}(a)\bigr) = \frac{1}{|A|}\sum_{z \in Z_{\beta}} (\dim V)\lambda(z) \cdot (\dim W)\lambda(z)^{-1} = \frac{|Z_{\beta}|\,(\dim V)(\dim W)}{|A|} > 0.
+\]
+Hence there exists $T \in \mathrm{Hom}_{\mathbb{C}}(W, V)$ with $P_T \ne 0$; by Schur's lemma, $P_T : \chi \otimes V^* \xrightarrow{\sim} V$ is an isomorphism of $\beta$-representations, and its inverse $\Phi = P_T^{-1} : V \xrightarrow{\sim} V^*$ witnesses twisted self-duality of $V$.
+\end{proof}
+
+Theorem 1.6(1) follows immediately from Proposition 5.2 by reducing any two-torsion cocycle $\beta$ on $A$ to a cohomologous sign cocycle $\beta'$ (Section 3.1) and applying Proposition 3.1 and Proposition 3.2(2).
+
+\subsection{Proof of Theorem 1.5 (sharp order-$32$ minimality)}
+
+We combine low-degree duality, Sylow $2$-subgroup restriction, and index-$2$ Clifford theory to eliminate all finite groups of order strictly less than $32$.
+
+\begin{lemma}[Low-degree duality, cohomology order, and index-$2$ induction]\label{lem:5.3}
+Let $G$ be a finite group and let $\beta : G \times G \to \{+1, -1\}$ be a sign $2$-cocycle.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \textup{(\emph{Degrees $1$ and $2$}.)} Every nonzero $\beta$-representation $(V, \rho)$ with $\dim_{\mathbb{C}} V \le 2$ is twisted self-dual (for arbitrary, not necessarily finite, $G$).
+\item \textup{(\emph{Schur transfer and Sylow $2$-subgroups}.)} For any two-torsion $2$-cocycle $\gamma \in Z^2(G, \mathbb{C}^{\times})$:
+\begin{itemize}[leftmargin=1.6em]
+\item if $|G|$ is odd, $\gamma$ is a coboundary;
+\item if $P \le G$ is a subgroup of odd index $[G : P]$ and $\gamma|_P$ is a coboundary, then $\gamma$ is a coboundary;
+\item if $4 \nmid \lvert G \rvert$, then $\gamma$ is a coboundary.
+\end{itemize}
+\item \textup{(\emph{Degree divisibility}.)} If $\beta$ is not a coboundary on $G$, then every irreducible $\beta$-representation $V$ has even dimension ($\dim_{\mathbb{C}} V \ge 2$); if moreover $V$ is not twisted self-dual, then $\dim_{\mathbb{C}} V \ge 4$ and in fact $\dim_{\mathbb{C}} V$ is even (so $\dim_{\mathbb{C}} V \in \{4, 6, \dots\}$) and occurs in a conjugate pair $\{V, V^*\}$ with $V \not\cong V^*$, forcing $|G| \ge (\dim_{\mathbb{C}} V)^2 + (\dim_{\mathbb{C}} V^*)^2 \ge 32$ whenever all irreducible $\beta$-representations fail to be twisted self-dual.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(1)} If $\dim_{\mathbb{C}} V = 1$, choose a nonzero $e \in V$ and write $\rho(g)e = u(g)e$ ($u(g) \in \mathbb{C}^{\times}$). Setting $\chi(g) := u(g)^2$ gives a homomorphism $G \to \mathbb{C}^{\times}$ (since $u(g)u(h) = \beta(g, h)u(gh)$ and $\beta(g, h)^2 = 1$), and $B(\alpha e, \delta e) := \alpha\delta$ is nondegenerate and obeys $B(\rho(g)v, \rho(g)w) = u(g)^2 B(v, w) = \chi(g)B(v, w)$. If $\dim_{\mathbb{C}} V = 2$, choose a basis $\{e_1, e_2\}$ of $V$ and define the alternating determinant form $B(v, w) := v_1 w_2 - v_2 w_1$ (in $\{e_1, e_2\}$-coordinates) and $\chi(g) := \det(\rho(g)) \in \mathbb{C}^{\times}$. For all $g, h \in G$,
+\[
+\chi(g)\chi(h) = \det\bigl(\rho(g)\rho(h)\bigr) = \det\bigl(\beta(g, h)\rho(gh)\bigr) = \beta(g, h)^2 \det\bigl(\rho(gh)\bigr) = \chi(gh),
+\]
+because $\dim_{\mathbb{C}} V = 2$ is even and $\beta(g, h) \in \{\pm 1\}$. Thus $\chi \in \mathrm{Hom}(G, \mathbb{C}^{\times})$, and $B(\rho(g)v, \rho(g)w) = \det(\rho(g))B(v, w) = \chi(g)B(v, w)$, giving a nondegenerate skew-symmetric $\chi$-twisted form and hence twisted self-duality of $V$.
+
+\emph{(2)} Replace $\gamma$ by a cohomologous normalized sign $2$-cocycle $\beta : G \times G \to \{\pm 1\}$. Suppose $P \le G$ has odd index $m = [G : P]$ and $\beta|_P(x, y) = u(x)u(y)u(xy)^{-1}$ splits via $u : P \to \{\pm 1\}$; first ensure a finite-order splitting by taking any splitting $u_0 : P \to \mathbb{C}^{\times}$ and applying transfer: pick left-coset representatives $t_1, \dots, t_m$ of $P$ in $G$, so for each $g \in G$ and $i$ we have $g^{-1} t_i = t_{\sigma_g(i)} p_{g,i}^{-1}$, i.e., $g t_i = t_{\tau_g(i)} p_{g,i}$ with $\tau_g \in S_m$ and $p_{g,i} \in P$. Multiplying the cocycle identity $\beta(g, h)\beta(gh, t_i) = \beta(h, t_i)\beta(g, h t_i)$ together with $\beta(g, t_j p) = \beta(g, t_j)\beta(t_{\tau_g(j)}, p)^{-1}\beta(g t_j, p)$ over $i = 1, \dots, m$ expresses $\beta(g, h)^m$ as a coboundary $\delta w(g, h) \cdot \prod_{i=1}^m \beta(p_{g,\tau_h(i)}, p_{h,i})$. Substituting $\beta(p_1, p_2) = u_0(p_1)u_0(p_2)u_0(p_1 p_2)^{-1}$ and using $p_{gh,i} = p_{g,\tau_h(i)} p_{h,i}$ telescopes the product into a coboundary, showing that $\beta(g, h)^m$ is a coboundary. Since $m$ is odd and $\beta(g, h) \in \{\pm 1\}$, we have $\beta(g, h)^m = \beta(g, h)$, so $\beta$ (and hence $\gamma$) is a coboundary. Now if $4 \nmid \lvert G \rvert$, then the $2$-part of $|G|$ is either $1$ or $2$, so any Sylow $2$-subgroup $P \le G$ has odd index and order $|P| \in \{1, 2\}$. In particular $P$ is cyclic; for any cyclic group $C = \langle t \rangle$ of order $d$, every $2$-cocycle $\beta$ is symmetric (since $\beta(t^i, t^j)$ yields an abelian extension $\mathbb{C}^{\times} \times_{\beta} C$ generated by $(1, t)$ and the central $\mathbb{C}^{\times}$) and splits by Lemma 5.1(2). Hence $\gamma|_P$ is a coboundary, and therefore $\gamma$ is a coboundary.
+
+\emph{(3)} Suppose every irreducible $\beta$-representation $S$ of $G$ fails to be twisted self-dual. By (1), no irreducible $\beta$-representation has dimension $1$ or $2$, so every irreducible $S$ satisfies $\dim_{\mathbb{C}} S \ge 3$. Moreover, $d = \dim_{\mathbb{C}} S$ cannot be odd: if $d = 2r + 1$, computing determinants in $\rho_S(g)\rho_S(h) = \beta(g, h)\rho_S(gh)$ yields
+\[
+\det\bigl(\rho_S(g)\bigr)\det\bigl(\rho_S(h)\bigr) = \beta(g, h)^{2r+1} \det\bigl(\rho_S(gh)\bigr) = \beta(g, h)\det\bigl(\rho_S(gh)\bigr),
+\]
+because $\beta(g, h)^2 = 1$. Thus $u(g) := \det(\rho_S(g)) \in \mathbb{C}^{\times}$ splits $\beta$ as a coboundary, producing a one-dimensional irreducible $\beta$-representation $\mathbb{C}_u$, which IS twisted self-dual by (1), contradiction. Therefore \emph{every} irreducible $\beta$-representation $S$ has even dimension $\dim_{\mathbb{C}} S \ge 4$. Furthermore, pick any irreducible $\beta$-representation $S_1$ (the set of irreducibles is nonempty since $\sum_{[S]} (\dim_{\mathbb{C}} S)^2 = |G| \ge 1$). Its dual $S_1^*$ is also an irreducible $\beta$-representation of the same dimension $\dim_{\mathbb{C}} S_1^* = \dim_{\mathbb{C}} S_1 \ge 4$, and $S_1 \not\cong S_1^*$ (an isomorphism $S_1 \xrightarrow{\sim} S_1^*$ would make $S_1$ twisted self-dual with $\chi = 1$). Since $[S_1]$ and $[S_1^*]$ are two distinct isomorphism classes in the twisted Wedderburn sum-of-squares formula, we obtain
+\[
+|G| = \sum_{[S]} (\dim_{\mathbb{C}} S)^2 \ge (\dim_{\mathbb{C}} S_1)^2 + (\dim_{\mathbb{C}} S_1^*)^2 \ge 4^2 + 4^2 = 32.
+\]
+Contrapositively, whenever $\lvert G \rvert < 32$, $G$ must possess at least one twisted self-dual irreducible $\beta$-representation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.5]
+Parts (1) and (2) are Lemma 5.3(1) and Lemma 5.3(2). For Part (3), let $G$ be any finite group with $\lvert G \rvert < 32$, let $\gamma$ be any two-torsion $2$-cocycle on $G$, and let $R$ be any nonzero $\gamma$-representation. Replace $\gamma$ by a cohomologous normalized sign $2$-cocycle $\beta : G \times G \to \{\pm 1\}$ and rescale $R$ to a nonzero $\beta$-representation $R'$ with $A_{\mathrm{true}}(R) = A_{\mathrm{true}}(R')$. By Lemma 5.3(3), since $\lvert G \rvert < 32$, there exists an irreducible $\beta$-representation $S$ of $G$ that is twisted self-dual (if $d = \dim_{\mathbb{C}} S$ were odd for any $S$, $\det \circ \rho_S$ makes $\beta$ a coboundary so a $1$-dimensional $S_0$ exists; otherwise every $S$ has even dimension, and if none had $\dim S = 2$ then any $S_1$ and its non-isomorphic dual $S_1^*$ would give $|G| \ge 4^2 + 4^2 = 32$). By Propositions 3.1 and 3.2, $Y := A_{\mathrm{true}}(S)$ is Morita equivalent to $A_{\mathrm{true}}(R)$, connected, separable, Azumaya, and isomorphic to $Y^{\mathrm{op}}$. Finally, $|K_{32}| = 32$ is obstructed by Theorem 1.1(1), proving that $32$ is strictly minimal.
+\end{proof}
+
+\begin{remark}
+The inequality $|G| \ge 4^2 + 4^2 = 32$ in Lemma 5.3(3) further shows that any minimal obstructed pair $(G, \beta)$ of order $32$ must have \emph{exactly two} irreducible $\beta$-representations $S_1$ and $S_1^*$, both of dimension $4$ and neither isomorphic to a linear-character twist of the other, which is precisely the spectrum $\{R_+, R_-\}$ of $(K_{32}, \beta_2)$ (and links directly to Higgs's study of finite groups with exactly two irreducible projective characters \cite{Hig88}). Note also that in any group of order $32$ with a two-torsion obstruction, every irreducible $\beta$-representation automatically fails to be twisted self-dual (since $32 = 4^2 + 4^2$ leaves no room for any third irreducible), and $|G|$ need not be restricted to powers of $2$ in Theorem 1.5: all orders $1 \le |G| \le 31$, including $12, 16, 20, 24, 28$, are unconditionally ruled out.
+\end{remark}
+
+\subsection{Proof of Theorem 1.6(2) and 1.6(3) (pointed categories and $\mathrm{sVec}_{\mathbb{C}}$)}
+
+\begin{proof}[Proof of Theorem 1.6(2)]
+Let $A$ be a finite abelian group with bimultiplicative braiding $c : A \times A \to \mathbb{C}^{\times}$, quadratic form $q(a) = c(a, a)$, associated nondegenerate symmetric bicharacter $b_q(a_1, a_2) = c(a_1, a_2)c(a_2, a_1)$, and pointed connected algebra datum $P = (H, \psi)$ ($H \le A$, $\psi \in Z^2(H, \mathbb{C}^{\times})$) \cite{DN13}. Its opposite-ratio pairing is
+\[
+r_P(x, y) := c(x, y)\,\psi(y, x)\,\psi(x, y)^{-1} \qquad (x, y \in H).
+\]
+Because $H$ is abelian and $c$ is bimultiplicative, the alternating ratio $\psi(y, x)\psi(x, y)^{-1}$ is bimultiplicative in $(x, y)$, hence so is $r_P : H \times H \to \mathbb{C}^{\times}$. Moreover,
+\[
+r_P(x, y)\,r_P(y, x) = c(x, y)\,c(y, x) = b_q(x, y) \qquad \text{and} \qquad r_P(x, x) = c(x, x) = q(x) \qquad (x, y \in H).
+\]
+Suppose $r_P$ is nondegenerate and induces an involutive Davydov--Nikshych reflection $\sigma(a) = a f(a)$ where $f : A \to H$ satisfies $r_P(f(a), k) = b_q(a, k)^{-1}$ for all $a \in A$, $k \in H$, and $\sigma(\sigma(a)) = a$ for all $a \in A$ \cite{DN13}. Note first that $f$ is a group homomorphism, and for every $a \in A$, substituting $k = f(a) \in H$ into the identity for $f(a)$ gives
+\[
+q\bigl(\sigma(a)\bigr) = c\bigl(a f(a), a f(a)\bigr) = q(a)\,b_q\bigl(a, f(a)\bigr)\,q\bigl(f(a)\bigr) = q(a)\,r_P\bigl(f(a), f(a)\bigr)^{-1}\,r_P\bigl(f(a), f(a)\bigr) = q(a),
+\]
+proving $\sigma \in \mathrm{O}(A, q)$. Next, $\sigma(\sigma(a)) = a f(a) f(a f(a)) = a$ gives $f(a f(a)) = f(a)^{-1}$; evaluating $r_P(-, k)$ and applying the defining property of $f$ at $a f(a)$ together with $b_q(x, k) = r_P(x, k)r_P(k, x)$ yields
+\begin{align*}
+r_P\bigl(f(a), k\bigr)^{-1} &= r_P\bigl(f(a f(a)), k\bigr) = b_q\bigl(a f(a), k\bigr)^{-1} = b_q(a, k)^{-1}\,b_q\bigl(f(a), k\bigr)^{-1} \\
+&= r_P\bigl(f(a), k\bigr)\,r_P\bigl(f(a), k\bigr)^{-1}\,r_P\bigl(k, f(a)\bigr)^{-1} = r_P\bigl(k, f(a)\bigr)^{-1}.
+\end{align*}
+Inverting gives the key symmetry
+\[
+r_P\bigl(f(a), k\bigr) = r_P\bigl(k, f(a)\bigr) \qquad \text{for all } a \in A,\; k \in H.
+\]
+Now observe that $f : A \to H$ is \emph{surjective}: because $b_q$ is nondegenerate on $A$, restriction gives a surjective homomorphism $A \to \mathrm{Hom}(H, \mathbb{C}^{\times})$, $a \mapsto b_q(a, -)^{-1}$ (by Lemma 5.1(1), every character of $H$ extends to a character of $A$, which equals $b_q(a, -)^{-1}$ for some $a \in A$ because $a \mapsto b_q(a, -)$ is an injective homomorphism $A \to \mathrm{Hom}(A, \mathbb{C}^{\times})$ between finite sets of the same cardinality $|A|$), and because $r_P$ is nondegenerate on $H$, for every $x \in H$ the character $r_P(x, -) \in \mathrm{Hom}(H, \mathbb{C}^{\times})$ equals $b_q(a, -)^{-1} = r_P(f(a), -)$ for some $a \in A$, giving $x = f(a)$. Therefore $r_P$ is \emph{symmetric} on all of $H$:
+\[
+r_P(x, y) = r_P(y, x) \qquad \text{for all } x, y \in H.
+\]
+Even more is true: $r_P$ is a symmetric bicharacter on $H$, whence $r_P(x, y) = c(x, y)\,\allowbreak\psi(y, x)\psi(x, y)^{-1}$ is a normalized $2$-cocycle on $H$ (every bimultiplicative map is a $2$-cocycle: $r_P(x, y)r_P(xy, z) =\allowbreak r_P(x, y)r_P(x, z)r_P(y, z) =\allowbreak r_P(y, z)r_P(x, yz)$). Applying Lemma 5.1(2) to the normalized symmetric $2$-cocycle $r_P^{-1}$ on the finite abelian group $H$ yields a function $u : H \to \mathbb{C}^{\times}$ such that $r_P(x, y)^{-1} = u(x)u(y)u(xy)^{-1}$, that is,
+\[
+\psi(x, y) = r_P(x, y)^{-1}\,c(x, y)\,\psi(y, x) = c(x, y)\,\psi(y, x)\,u(x)\,u(y)\,u(xy)^{-1} \qquad \text{for all } x, y \in H.
+\]
+Thus diagonal multiplication by $u(x)$ on the $x$-graded summand defines an explicit algebra isomorphism $X_{H,\psi} \xrightarrow{\sim} X_{H,\psi}^{\mathrm{op}}$ in $\mathrm{Vec}_A^{(1, c)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.6(3)]
+Construct $\mathrm{sVec}_{\mathbb{C}}$ directly as finite-dimensional $\mathbb{Z}/2\mathbb{Z}$-graded complex vector spaces $V = V_0 \oplus V_1$ (represented by the parity projection $p_0 \in \mathrm{End}_{\mathbb{C}}(V)$ with $p_0^2 = p_0$, $p_1 = \mathrm{id}_V - p_0$), parity-preserving linear maps, graded tensor product with $(V \otimes W)_0 = (V_0 \otimes W_0) \oplus (V_1 \otimes W_1)$, standard duals, and the Koszul super-braiding
+\[
+c_{V,W}(v \otimes w) = (-1)^{|v|\,|w|}\, w \otimes v
+\]
+(so $c_{W,V} \circ c_{V,W} = \mathrm{id}_{V \otimes W}$, making $\mathrm{sVec}_{\mathbb{C}}$ symmetric, with simple objects $\mathbf{1} = \mathbb{C}^{1|0}$ and $\pi = \mathbb{C}^{0|1}$, $\mathrm{rk}(\mathrm{sVec}_{\mathbb{C}}) = 2$, $\pi \otimes \pi \cong \mathbf{1}$, and $c_{\pi,\pi} = -\mathrm{id}_{\pi \otimes \pi}$) \cite{EGNO15,Wal64}. Define the first Clifford superalgebra $C := \mathrm{Cliff}_1 = \mathbb{C}^{1|1} = \mathbb{C} \cdot 1 \oplus \mathbb{C} \cdot \varepsilon$ ($|1| = 0$, $|\varepsilon| = 1$) with $\varepsilon^2 = 1$, i.e., $m_C\bigl((a_0, a_1) \otimes (b_0, b_1)\bigr) = (a_0 b_0 + a_1 b_1, a_0 b_1 + a_1 b_0)$ and $u_C(1) = (1, 0)$. Then:
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Connectedness and separability:} $\mathrm{Hom}_{\mathrm{sVec}}(\mathbf{1}, C) = C_0 = \mathbb{C} \cdot 1$ has dimension $1$, and $s(1) = \frac{1}{2}(1 \otimes 1 + \varepsilon \otimes \varepsilon)$, $s(\varepsilon) = \frac{1}{2}(\varepsilon \otimes 1 + 1 \otimes \varepsilon)$ is an even $(C, C)$-bimodule section of $m_C$.
+\item \emph{Anti-automorphicity:} In $C^{\mathrm{op}} = C^{\mathrm{rev\text{-}op}}$, we have $m_{C^{\mathrm{op}}}(1 \otimes 1) = 1$, $m_{C^{\mathrm{op}}}(1 \otimes \varepsilon) = m_{C^{\mathrm{op}}}(\varepsilon \otimes 1) = \varepsilon$, and $m_{C^{\mathrm{op}}}(\varepsilon \otimes \varepsilon) = m_C(-\varepsilon \otimes \varepsilon) = -1$. Therefore the even linear isomorphism $\psi(a_0, a_1) := (a_0, i a_1)$ ($\psi(1) = 1$, $\psi(\varepsilon) = i\varepsilon$) satisfies $m_{C^{\mathrm{op}}}(\psi(\varepsilon) \otimes \psi(\varepsilon)) = i^2(-1) = 1 = \psi(\varepsilon^2)$, giving an algebra isomorphism $C \xrightarrow{\sim} C^{\mathrm{op}} = C^{\mathrm{rev\text{-}op}}$ \cite{JF21,Wal64}.
+\item Azumaya and exact Morita order $2$: In $C \otimes_{\mathrm{sVec}} C$, the odd generators $e_1 = \varepsilon \otimes 1$ and $e_2 = 1 \otimes \varepsilon$ obey $e_1^2 = e_2^2 = 1$ and $e_1 e_2 = -e_2 e_1$ (by $c_{\pi,\pi} = -\mathrm{id}$). Mapping $e_1 \mapsto \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $e_2 \mapsto \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}$ defines an explicit superalgebra isomorphism $C \otimes_{\mathrm{sVec}} C \xrightarrow{\sim} \underline{\mathrm{End}}(\mathbb{C}^{1|1}) = M_{1|1}(\mathbb{C})$; composing with $\mathrm{id}_C \otimes \psi^{-1}$ (resp. $\psi^{-1} \otimes \mathrm{id}_C$) gives $C \otimes_{\mathrm{sVec}} C^{\mathrm{op}} \cong \underline{\mathrm{End}}(C)$ and $C^{\mathrm{rev\text{-}op}} \otimes_{\mathrm{sVec}} C \cong \underline{\mathrm{End}}(C)$, while standard matrix Morita equivalence gives $\underline{\mathrm{End}}(\mathbb{C}^{1|1}) \sim_{\mathrm{M}} \mathbf{1}$ (so $C$ is Azumaya and $C \otimes_{\mathrm{sVec}} C \sim_{\mathrm{M}} \mathbf{1}$). Finally, $C \not\sim_{\mathrm{M}} \mathbf{1}$: if $F : \mathrm{Mod}_{\mathrm{sVec}}(\mathbf{1}) \simeq \mathrm{Mod}_{\mathrm{sVec}}(C)$ were an $\mathrm{sVec}_{\mathbb{C}}$-module equivalence, set $M := F(\mathbf{1}) \in \mathrm{Mod}_{\mathrm{sVec}}(C)$. Right multiplication by $\varepsilon$ is a linear involution on $M$ mapping $M_0$ isomorphically onto $M_1$, hence $\mathrm{End}_C(M)$ has dimension $2$ whenever $M$ is simple: specifically, $\mathbf{1} \oplus \pi$ acts on $M$ with $\pi \triangleright M \cong M$ (via $(1 \in \pi, m) \mapsto (-1)^{|m|} m \cdot \varepsilon$, which is an even right $C$-module isomorphism because $m \cdot \varepsilon \cdot \varepsilon = m$ and $((-1)^{|m|+1}) = -(-1)^{|m|}$ cancels the sign), forcing $F(\pi) \cong \pi \triangleright F(\mathbf{1}) \cong F(\mathbf{1})$ and hence $\pi \cong \mathbf{1}$ in $\mathrm{sVec}_{\mathbb{C}}$, contradiction (since $\mathrm{Hom}_{\mathrm{sVec}}(\pi, \mathbf{1}) = 0$).
+\end{itemize}
+\end{proof}
+
+\subsection{Concluding remarks and open questions}
+
+While Theorem 1.5 proves that $\lvert G \rvert = 32$ (giving $\mathrm{FPdim}(\mathrm{Rep}_{\mathbb{C}}(K_{32})) = 32$ and $\mathrm{rk}(\mathrm{Rep}_{\mathbb{C}}(K_{32})) = 20$) is strictly minimal among all Tannakian categories $\mathrm{Rep}_{\mathbb{C}}(G)$ and their Azumaya classes, three natural extremal questions remain open:
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item Minimum rank among all finite groups of order $32$. Besides $K_{32}$ (which has $|\mathrm{Cl}(K_{32})| = 20$), any group $G$ of order $32$ admitting a sign $2$-cocycle $\beta$ with a $\beta$-regular central commutator involution $c$ satisfying $\beta(c, c) = -1$ produces an obstructed class in $\mathrm{Rep}_{\mathbb{C}}(G)$; determining the minimum of $|\mathrm{Cl}(G)|$ over all obstructed order-$32$ groups (and over all super-Tannakian categories $\mathrm{Rep}_{\mathbb{C}}(G, z)$) would sharpen the symmetric rank bound below $20$.
+\item \emph{Minimum rank and Frobenius--Perron dimension of a modular example.} Theorem 1.1(2) yields a modular example $\mathcal{Z}(\mathrm{Vec}_{K_{32}})$ of rank $352$ and Frobenius--Perron dimension $1024$. Theorem 1.6(2) rules out pointed modular categories for reflection-type classes, leaving open the smallest rank and smallest Frobenius--Perron dimension of a nondegenerate (or modular) braided fusion category possessing an obstructed order-$2$ Morita class (for instance via twisted Drinfeld doubles $\mathcal{Z}(\mathrm{Vec}_G^{\omega})$ or quantum-group categories at roots of unity).
+\item Universal bound $\mu_{\min} \in \{1, 2\}$ and minimal Frobenius--Perron dimension blow-up. In both Theorem 1.1 and Theorem 1.4(1), the minimum unit multiplicity among anti-automorphic representatives equals $2$. More generally, for any order-$2$ invertible semisimple module category $\mathcal{M} = \mathrm{Mod}_{\mathcal{B}}(X)$ in $\mathrm{Pic}(\mathcal{B})$ (unlike the decomposable product algebra $X \oplus X^{\mathrm{op}}$, which is not Morita equivalent to $X$), pairing a simple module $M$ with its dual-transported simple partner $M'$ yields an anti-automorphic representative $\underline{\mathrm{End}}(M \oplus M') \sim_{\mathrm{M}} X$ of unit multiplicity $2$ whenever $M \not\cong M'$, so $\mu_{\min}([X]) = 2$ is the largest possible value for an order-$2$ class in $\mathrm{Pic}(\mathcal{B})$. In analogy with the degree-divisibility problem studied over commutative rings in \cite{AFW19}, it is natural to ask whether the Frobenius--Perron dimension ratio $\min\{\mathrm{FPdim}(Y) : Y \sim_{\mathrm{M}} X,\; Y \cong Y^{\mathrm{op}}\} / \min\{\mathrm{FPdim}(Y) : Y \sim_{\mathrm{M}} X\}$ can differ from $4$ (for $K_{32}$, this ratio is $64/16 = 4$, reflecting the matrix-degree doubling from $M_4(\mathbb{C})$ to $M_8(\mathbb{C})$), and whether analogous obstructions with arbitrarily large $\mu_{\min}$ arise for non-Azumaya order-$2$ elements of the Morita monoid or higher-order dihedral symmetry actions on $\mathrm{Pic}(\mathcal{B})$.
+\end{enumerate}
+
+\section{Verification Ledger}
+
+All categorical, representation-theoretic, and group-theoretic definitions and all theorems proved in Sections 1 through 5 have been formalized and verified end-to-end from standard logical foundations without unproved assumptions. Table~\ref{tab:ledger} records the correspondence between the theorems of this paper and the exported declarations of the formal development.
+
+\begin{table}[ht]
+\centering
+\caption{Correspondence between the main results of this paper and the exported declarations in \texttt{Mathoverflow382559.lean}.}
+\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.35in}l>{\raggedright\arraybackslash}p{3.08in}@{}}
+\toprule
+Exported declaration & Line & Result \\
+\midrule
+\texttt{morita\ub monoid\ub and\ub azumaya\ub foundations} & \texttt{\#L6965} & Morita monoid laws, braided tensor congruence, and Azumaya order-$2$ criterion (Theorem~2.1) \\
+\texttt{mathoverflow\ub 382559} & \texttt{\#L7025} & Symmetric rank-$20$ resolution in $\mathrm{Rep}_{\mathbb{C}}(K_{32})$ with $\mu_{\min} = 2$ (Theorem~1.1(1)) \\
+\texttt{modular\ub mathoverflow\ub 382559} & \texttt{\#L7048} & Modular non-symmetric rank-$352$ resolution in $\mathcal{Z}(\mathrm{Vec}_{K_{32}})$ forbidding $Y^{\mathrm{op}}$ and $Y^{\mathrm{rev\text{-}op}}$ (Theorem~1.1(2)) \\
+\texttt{k512\ub uniform\ub centralizer\ub strengthening} & \texttt{\#L7083} & Order-$512$ uniform centralizer obstruction in $\mathcal{Z}(\mathrm{Vec}_{K_{512}})$ and $K_{32}$ contrast at $g_0 = (1, 0, 0)$ (Theorem~1.3) \\
+\texttt{rep\ub connected\ub antiautomorphic\ub iff} & \texttt{\#L7157} & Twisted Frobenius--Schur dichotomy and connected anti-automorphic criterion in $\mathrm{Rep}_{\mathbb{C}}(G)$ (Theorem~1.2(1), Proposition~3.1) \\
+\texttt{central\ub commutator\ub obstruction} & \texttt{\#L7180} & General central-commutator obstruction in $\mathrm{Rep}_{\mathbb{C}}(G)$ and $\mathcal{Z}(\mathrm{Vec}_G)$ (Theorem~1.2(2)) \\
+\texttt{heisenberg\ub family\ub parity\ub dichotomy} & \texttt{\#L7215} & Infinite parity dichotomy for $K(k)$ of order $4k^3$ across all $k \ge 1$ (Theorem~1.4) \\
+\texttt{sharp\ub order\ub 32\ub minimality} & \texttt{\#L7298} & Low-degree duality, $4 \nmid \lvert G \rvert$ triviality, and strict minimality of $\lvert G \rvert = 32$ across all finite groups (Theorem~1.5) \\
+\texttt{automatic\ub antiautomorphicity\ub regimes} & \texttt{\#L7339} & Automatic anti-automorphicity for finite abelian groups, pointed orthogonal reflections, and $\mathrm{Cliff}_1 \in \mathrm{sVec}_{\mathbb{C}}$ (Theorem~1.6) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{AFW19}
+A.~Auel, U.~A.~First, and B.~Williams, \emph{Azumaya algebras without involution}, J. Eur. Math. Soc. (JEMS) \textbf{21} (2019), no.~3, 897--921, \url{https://doi.org/10.4171/JEMS/855}.
+
+\bibitem{Dav10}
+A.~Davydov, \emph{Modular invariants for group-theoretical modular data.~I}, J. Algebra \textbf{323} (2010), no.~5, 1321--1348, \url{https://doi.org/10.1016/j.jalgebra.2009.11.041}.
+
+\bibitem{DMNO13}
+A.~Davydov, M.~M\"uger, D.~Nikshych, and V.~Ostrik, \emph{The Witt group of non-degenerate braided fusion categories}, J. Reine Angew. Math. \textbf{677} (2013), 135--177, \url{https://doi.org/10.1515/crelle.2012.014}.
+
+\bibitem{DN13}
+A.~Davydov and D.~Nikshych, \emph{The Picard crossed module of a braided tensor category}, Algebra Number Theory \textbf{7} (2013), no.~6, 1365--1403, \url{https://doi.org/10.2140/ant.2013.7.1365}.
+
+\bibitem{DGNO10}
+V.~Drinfeld, S.~Gelaki, D.~Nikshych, and V.~Ostrik, \emph{On braided fusion categories~I}, Selecta Math. (N.S.) \textbf{16} (2010), no.~1, 1--119, \url{https://doi.org/10.1007/s00029-010-0017-z}.
+
+\bibitem{EGNO15}
+P.~Etingof, S.~Gelaki, D.~Nikshych, and V.~Ostrik, \emph{Tensor Categories}, Math. Surveys Monogr., vol.~205, Amer. Math. Soc., Providence, RI, 2015, \url{https://doi.org/10.1090/surv/205}.
+
+\bibitem{ENO10}
+P.~Etingof, D.~Nikshych, and V.~Ostrik, \emph{Fusion categories and homotopy theory}, Quantum Topol. \textbf{1} (2010), no.~3, 209--273, \url{https://doi.org/10.4171/QT/6}.
+
+\bibitem{Fir15}
+U.~A.~First, \emph{Rings that are Morita equivalent to their opposites}, J. Algebra \textbf{430} (2015), 26--61, \url{https://doi.org/10.1016/j.jalgebra.2015.01.026}.
+
+\bibitem{FW20}
+U.~A.~First and B.~Williams, \emph{Involutions of Azumaya algebras}, Doc. Math. \textbf{25} (2020), 527--633, \url{https://doi.org/10.4171/dm/756}.
+
+\bibitem{FRS07}
+J.~Fuchs, I.~Runkel, and C.~Schweigert, \emph{Ribbon categories and (unoriented) CFT: Frobenius algebras, automorphisms, reversions}, Contemp. Math., vol.~431, Amer. Math. Soc., Providence, RI, 2007, pp.~203--224, \url{https://doi.org/10.1090/conm/431/08274}.
+
+\bibitem{Hig88}
+R.~J.~Higgs, \emph{Groups with two projective characters}, Math. Proc. Cambridge Philos. Soc. \textbf{103} (1988), no.~1, 5--14, \url{https://doi.org/10.1017/S0305004100064562}.
+
+\bibitem{Hig25}
+R.~J.~Higgs, \emph{Frobenius--Schur indicators for projective characters with applications}, Bull. Aust. Math. Soc. \textbf{111} (2025), no.~2, 290--297, \url{https://doi.org/10.1017/S0004972724000571}.
+
+\bibitem{JF21}
+Theo Johnson-Freyd, \emph{Can a braided fusion category have an order-2 Morita equivalence class which cannot be simultaneously connected and isomorphic to its opposite?}, MathOverflow question 382559 (asked January 29, 2021; revised January 30, 2021), \url{https://mathoverflow.net/questions/382559}.
+
+\bibitem{KPS90}
+M.-A.~Knus, R.~Parimala, and V.~Srinivas, \emph{Azumaya algebras with involutions}, J. Algebra \textbf{130} (1990), no.~1, 65--82, \url{https://doi.org/10.1016/0021-8693(90)90100-3}.
+
+\bibitem{Ost03a}
+V.~Ostrik, \emph{Module categories over the Drinfeld double of a finite group}, Int. Math. Res. Not. \textbf{2003} (2003), no.~27, 1507--1520, \url{https://doi.org/10.1155/S1073792803205079}.
+
+\bibitem{Ost03b}
+V.~Ostrik, \emph{Module categories, weak Hopf algebras and modular invariants}, Transform. Groups \textbf{8} (2003), no.~2, 177--206, \url{https://doi.org/10.1007/s00031-003-0515-6}.
+
+\bibitem{PS92}
+R.~Parimala and V.~Srinivas, \emph{Analogues of the Brauer group for algebras with involution}, Duke Math. J. \textbf{66} (1992), no.~2, 207--237, \url{https://doi.org/10.1215/S0012-7094-92-06606-3}.
+
+\bibitem{Sal78}
+D.~J.~Saltman, \emph{Azumaya algebras with involution}, J. Algebra \textbf{52} (1978), no.~2, 526--539, \url{https://doi.org/10.1016/0021-8693(78)90253-3}.
+
+\bibitem{VOZ98}
+F.~Van Oystaeyen and Y.~H.~Zhang, \emph{The Brauer group of a braided monoidal category}, J. Algebra \textbf{202} (1998), no.~1, 96--128, \url{https://doi.org/10.1006/jabr.1997.7295}.
+
+\bibitem{Wal64}
+C.~T.~C.~Wall, \emph{Graded Brauer groups}, J. Reine Angew. Math. \textbf{213} (1964), 187--199, \url{https://doi.org/10.1515/crll.1964.213.187}.
+
+\end{thebibliography}
+
+\end{document}

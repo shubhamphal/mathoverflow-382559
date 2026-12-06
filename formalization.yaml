@@ -1,0 +1,337 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Order-Two Morita Classes Without Connected Anti-Automorphic Representatives in Braided Fusion Categories (MathOverflow 382559)"
+  description: >-
+    Complete, self-contained Lean 4 affirmative resolution of MathOverflow
+    question 382559 ("Can a braided fusion category have an order-2 Morita
+    equivalence class which cannot be simultaneously connected and isomorphic to
+    its opposite?", posed by Theo Johnson-Freyd on January 29, 2021 and revised
+    on January 30, 2021), together with the companion AMS LaTeX paper in
+    paper/mathoverflow_382559.tex. For the order-32 Heisenberg central quotient
+    K32 = (Z/4Z)^2 x (Z/2Z) and its normalized sign 2-cocycle beta_2 classifying
+    the stem extension by Heis(Z/4Z), we prove in both the symmetric Tannakian
+    category Rep_C(K32) of rank 20 and the nondegenerate non-symmetric modular
+    Drinfeld center Z(Vec_{K32}) of rank 352 that the conjugation Azumaya
+    algebra X = End_C(R_+) of the four-dimensional irreducible Schrodinger
+    beta_2-representation is connected, separable, and Azumaya of exact Morita
+    order 2, admits no Morita-equivalent algebra Y (separable or not)
+    simultaneously connected and isomorphic to its braided opposite Y^{op} (or
+    reverse-braided opposite Y^{revOp} in Z(Vec_{K32})), and has sharp minimum
+    anti-automorphic unit multiplicity 2 attained by End_C(R_+ (+) R_-). We also
+    establish the categorical Morita-monoid and Azumaya foundations, the twisted
+    Frobenius-Schur dichotomy and general central-commutator obstruction in
+    Rep_C(G) and Z(Vec_G), the uniform all-512-centralizer strengthening on
+    K512, the infinite parity dichotomy across K(k) of order 4 k^3 for all
+    k >= 1, strict minimality of |G| = 32 across all finite groups and
+    two-torsion 2-cocycles, and automatic anti-automorphicity for all finite
+    abelian groups, involutive Davydov-Nikshych pointed reflections, and Cliff_1
+    in sVec_C.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.QA", "math.CT", "math.RA"]
+  msc2020: ["16H05", "18M20", "18M15", "20C25"]
+
+sources:
+  - title: "Order-Two Morita Classes Without Connected Anti-Automorphic Representatives in Braided Fusion Categories"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_382559.tex"
+    relationship: "other"
+    note: "Original affirmative resolution of MathOverflow question 382559 in both symmetric rank-20 Rep_C(K32) and nondegenerate non-symmetric rank-352 Z(Vec_{K32}) with sharp minimum anti-automorphic unit multiplicity 2, together with categorical Morita-monoid and Azumaya foundations, twisted Frobenius-Schur dichotomy and central-commutator obstruction, uniform order-512 centralizer strengthening, all-(k >= 1) Heisenberg parity dichotomy, strict minimality of |G| = 32 across all finite groups, and abelian, pointed, and sVec_C automatic anti-automorphicity regimes; all nine main theorems are proved completely in Mathoverflow382559.lean."
+  - title: "Can a braided fusion category have an order-2 Morita equivalence class which cannot be simultaneously connected and isomorphic to its opposite?"
+    authors:
+      - "Theo Johnson-Freyd"
+    type: "web"
+    location: "https://mathoverflow.net/questions/382559"
+    relationship: "background"
+    note: "Original open problem posed on MathOverflow on January 29, 2021 (revised January 30, 2021; clarifying comments by Noah Snyder and Theo Johnson-Freyd), asking whether a braided fusion category over C can admit an order-2 Morita equivalence class with no representative simultaneously connected and isomorphic to its braided opposite."
+  - title: "Azumaya algebras without involution"
+    authors:
+      - "Asher Auel"
+      - "Uriya A. First"
+      - "Ben Williams"
+    type: "paper"
+    location: "https://doi.org/10.4171/JEMS/855"
+    relationship: "background"
+    note: "Degree-4 period-2 Azumaya algebras over smooth affine commutative rings whose Brauer classes contain no representative with involution of the first kind (J. Eur. Math. Soc. 21 (2019), no. 3, 897-921)."
+  - title: "Modular invariants for group-theoretical modular data. I"
+    authors:
+      - "Alexei Davydov"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.jalgebra.2009.11.041"
+    relationship: "background"
+    note: "Group-theoretical modular data, Lagrangian and Azumaya algebras, and Drinfeld centers of finite groups (J. Algebra 323 (2010), no. 5, 1321-1348)."
+  - title: "The Witt group of non-degenerate braided fusion categories"
+    authors:
+      - "Alexei Davydov"
+      - "Michael Muger"
+      - "Dmitri Nikshych"
+      - "Victor Ostrik"
+    type: "paper"
+    location: "https://doi.org/10.1515/crelle.2012.014"
+    relationship: "background"
+    note: "Connected separable algebras, braided tensor products, nondegenerate braided fusion categories, and the categorical Witt group (J. Reine Angew. Math. 677 (2013), 135-177)."
+  - title: "The Picard crossed module of a braided tensor category"
+    authors:
+      - "Alexei Davydov"
+      - "Dmitri Nikshych"
+    type: "paper"
+    location: "https://doi.org/10.2140/ant.2013.7.1365"
+    relationship: "background"
+    note: "Picard groups of braided fusion categories, embedding of the categorical Brauer group, and pointed module categories inducing orthogonal automorphisms (Algebra Number Theory 7 (2013), no. 6, 1365-1403)."
+  - title: "On braided fusion categories I"
+    authors:
+      - "Vladimir Drinfeld"
+      - "Shlomo Gelaki"
+      - "Dmitri Nikshych"
+      - "Victor Ostrik"
+    type: "paper"
+    location: "https://doi.org/10.1007/s00029-010-0017-z"
+    relationship: "background"
+    note: "Structure theory of braided fusion categories, Muger centers, nondegeneracy, and Drinfeld centers (Selecta Math. (N.S.) 16 (2010), no. 1, 1-119)."
+  - title: "Tensor Categories"
+    authors:
+      - "Pavel Etingof"
+      - "Shlomo Gelaki"
+      - "Dmitri Nikshych"
+      - "Victor Ostrik"
+    type: "book"
+    location: "https://doi.org/10.1090/surv/205"
+    relationship: "background"
+    note: "Standard monograph on fusion and braided fusion categories, module categories, internal Hom, separable algebras, and Drinfeld centers (Math. Surveys Monogr., vol. 205, Amer. Math. Soc., 2015)."
+  - title: "Fusion categories and homotopy theory"
+    authors:
+      - "Pavel Etingof"
+      - "Dmitri Nikshych"
+      - "Victor Ostrik"
+    type: "paper"
+    location: "https://doi.org/10.4171/QT/6"
+    relationship: "background"
+    note: "Brauer-Picard and Picard groups of fusion and braided fusion categories and invertible module categories (Quantum Topol. 1 (2010), no. 3, 209-273)."
+  - title: "Rings that are Morita equivalent to their opposites"
+    authors:
+      - "Uriya A. First"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.jalgebra.2015.01.026"
+    relationship: "background"
+    note: "Anti-automorphisms and involutions across Morita equivalence classes of rings and Azumaya algebras (J. Algebra 430 (2015), 26-61)."
+  - title: "Involutions of Azumaya algebras"
+    authors:
+      - "Uriya A. First"
+      - "Ben Williams"
+    type: "paper"
+    location: "https://doi.org/10.4171/dm/756"
+    relationship: "background"
+    note: "Obstruction theory for involutions on Azumaya algebras over ringed spaces (Doc. Math. 25 (2020), 527-633)."
+  - title: "Ribbon categories and (unoriented) CFT: Frobenius algebras, automorphisms, reversions"
+    authors:
+      - "Jurgen Fuchs"
+      - "Ingo Runkel"
+      - "Christoph Schweigert"
+    type: "paper"
+    location: "https://doi.org/10.1090/conm/431/08274"
+    relationship: "background"
+    note: "Reversions and braided anti-automorphisms of algebra objects in braided and ribbon categories (Contemp. Math., vol. 431, Amer. Math. Soc., 2007, 203-224)."
+  - title: "Groups with two projective characters"
+    authors:
+      - "Russell J. Higgs"
+    type: "paper"
+    location: "https://doi.org/10.1017/S0305004100064562"
+    relationship: "background"
+    note: "Finite groups admitting a 2-cocycle with exactly two irreducible projective characters (Math. Proc. Cambridge Philos. Soc. 103 (1988), no. 1, 5-14)."
+  - title: "Frobenius-Schur indicators for projective characters with applications"
+    authors:
+      - "Russell J. Higgs"
+    type: "paper"
+    location: "https://doi.org/10.1017/S0004972724000571"
+    relationship: "background"
+    note: "Projective Frobenius-Schur indicators and linear-character twists of irreducible projective representations (Bull. Aust. Math. Soc. 111 (2025), no. 2, 290-297)."
+  - title: "Azumaya algebras with involutions"
+    authors:
+      - "Max-Albert Knus"
+      - "Raman Parimala"
+      - "Vasudevan Srinivas"
+    type: "paper"
+    location: "https://doi.org/10.1016/0021-8693(90)90100-3"
+    relationship: "background"
+    note: "Involutions of the first kind on period-2 Azumaya algebras over commutative rings (J. Algebra 130 (1990), no. 1, 65-82)."
+  - title: "Module categories over the Drinfeld double of a finite group"
+    authors:
+      - "Victor Ostrik"
+    type: "paper"
+    location: "https://doi.org/10.1155/S1073792803205079"
+    relationship: "background"
+    note: "Classification of module categories and connected separable algebras in the Drinfeld center Z(Vec_G) (Int. Math. Res. Not. 2003 (2003), no. 27, 1507-1520)."
+  - title: "Module categories, weak Hopf algebras and modular invariants"
+    authors:
+      - "Victor Ostrik"
+    type: "paper"
+    location: "https://doi.org/10.1007/s00031-003-0515-6"
+    relationship: "background"
+    note: "Internal-endomorphism correspondence between module categories and algebra objects in fusion categories, including Rep_C(G) (Transform. Groups 8 (2003), no. 2, 177-206)."
+  - title: "Analogues of the Brauer group for algebras with involution"
+    authors:
+      - "Raman Parimala"
+      - "Vasudevan Srinivas"
+    type: "paper"
+    location: "https://doi.org/10.1215/S0012-7094-92-06606-3"
+    relationship: "background"
+    note: "Cohomological obstructions to involutions on period-2 Azumaya algebras (Duke Math. J. 66 (1992), no. 2, 207-237)."
+  - title: "Azumaya algebras with involution"
+    authors:
+      - "David J. Saltman"
+    type: "paper"
+    location: "https://doi.org/10.1016/0021-8693(78)90253-3"
+    relationship: "background"
+    note: "Foundational criterion and examples for period-2 Azumaya algebras with and without involution (J. Algebra 52 (1978), no. 2, 526-539)."
+  - title: "The Brauer group of a braided monoidal category"
+    authors:
+      - "Fred Van Oystaeyen"
+      - "Yinhuo Zhang"
+    type: "paper"
+    location: "https://doi.org/10.1006/jabr.1997.7295"
+    relationship: "background"
+    note: "Definition of Azumaya algebra objects, braided opposite algebras, and the Brauer group of a braided monoidal category (J. Algebra 202 (1998), no. 1, 96-128)."
+  - title: "Graded Brauer groups"
+    authors:
+      - "C. T. C. Wall"
+    type: "paper"
+    location: "https://doi.org/10.1515/crll.1964.213.187"
+    relationship: "background"
+    note: "Brauer-Wall group of superalgebras and order-2 Clifford superalgebra Cliff_1 over C (J. Reine Angew. Math. 213 (1964), 187-199)."
+
+toolchain:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  build_system: "lake"
+  dependencies:
+    - name: "mathlib"
+      version: "v4.35.0-rc2"
+
+declarations:
+  main:
+    - "Mathoverflow382559.morita_monoid_and_azumaya_foundations"
+    - "Mathoverflow382559.mathoverflow_382559"
+    - "Mathoverflow382559.modular_mathoverflow_382559"
+    - "Mathoverflow382559.k512_uniform_centralizer_strengthening"
+    - "Mathoverflow382559.rep_connected_antiautomorphic_iff"
+    - "Mathoverflow382559.central_commutator_obstruction"
+    - "Mathoverflow382559.heisenberg_family_parity_dichotomy"
+    - "Mathoverflow382559.sharp_order_32_minimality"
+    - "Mathoverflow382559.automatic_antiautomorphicity_regimes"
+  definitions:
+    - "Mathoverflow382559.BraidedFusionCat"
+    - "Mathoverflow382559.BraidedFusionCat.IsSymmetric"
+    - "Mathoverflow382559.BraidedFusionCat.IsNondegenerate"
+    - "Mathoverflow382559.AlgObj"
+    - "Mathoverflow382559.AlgObj.IsAntiautomorphic"
+    - "Mathoverflow382559.AlgObj.IsRevAntiautomorphic"
+    - "Mathoverflow382559.AlgObj.IsConnected"
+    - "Mathoverflow382559.AlgObj.IsSeparable"
+    - "Mathoverflow382559.AlgObj.IsAzumaya"
+    - "Mathoverflow382559.AlgObj.HasMoritaOrderTwo"
+    - "Mathoverflow382559.ModuleCatEquiv"
+    - "Mathoverflow382559.MoritaEquiv"
+    - "Mathoverflow382559.IsSignCocycle"
+    - "Mathoverflow382559.IsTwoTorsionCocycle"
+    - "Mathoverflow382559.ProjRep"
+    - "Mathoverflow382559.ProjRep.IsTwistedSelfDual"
+    - "Mathoverflow382559.ProjRep.HasSignedTwistedForm"
+    - "Mathoverflow382559.RepModel"
+    - "Mathoverflow382559.DrinfeldCenterModel"
+    - "Mathoverflow382559.HeisenbergQuot"
+    - "Mathoverflow382559.heisenbergSignCocycle"
+    - "Mathoverflow382559.K32"
+    - "Mathoverflow382559.K512"
+    - "Mathoverflow382559.k512SignCocycle"
+    - "Mathoverflow382559.PointedConnectedAlg"
+
+status:
+  completeness: "complete"
+  scope: >-
+    Complete formalization in Mathoverflow382559.lean without sorry, custom
+    axioms, decide tactic, native_decide, or heartbeat overrides of all nine
+    exported main theorems and all public braided-fusion-category, algebra,
+    module-category, Morita-equivalence, Azumaya, projective-representation,
+    Yetter-Drinfeld Drinfeld-center, Heisenberg-quotient, and pointed-algebra
+    definitions, relying on only two standard Mathlib modules.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 180 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 382559 (Theo Johnson-Freyd, January 2021); formalized completely from braided fusion category and left B-module category axioms, Yoneda internal-End reconstruction, Skolem-Noether, projective Schur and Maschke theory, twisted Frobenius-Schur dichotomy, Yetter-Drinfeld Drinfeld centers, Heisenberg sign cocycles, Schur transfer, Wedderburn degree sums, Davydov-Nikshych pointed reflections, and Clifford superalgebras without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator across all nine exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity audit against MathOverflow question 382559 and its clarifying comments, independent exact Python group-theoretic and projective-representation verification across K(1) through K(6) and K512, and programmatic alignment audit against paper/mathoverflow_382559.tex."
+
+alignment:
+  namespace: "Mathoverflow382559"
+  statements:
+    - source: "Theorem 2.1 (paper/mathoverflow_382559.tex); Morita monoid laws, braided tensor congruence, and Azumaya order-2 equivalence"
+      lean: "Mathoverflow382559.morita_monoid_and_azumaya_foundations"
+      module: "Mathoverflow382559"
+      status: "proved"
+      note: "Proves for every braided fusion category B over C that MoritaEquiv is an equivalence relation containing algebra isomorphism and compatible with braided tensor products, that braided tensor multiplication is associative and unital up to AlgIso, and that every Azumaya algebra is two-sided Morita-invertible with A^{op} ~_M A^{revOp} and A (x)_B A ~_M 1 iff A ~_M A^{op} iff A ~_M A^{revOp}."
+    - source: "Theorem 1.1(1) (paper/mathoverflow_382559.tex); affirmative resolution of MathOverflow question 382559 in symmetric rank-20 Rep_C(K32)"
+      lean: "Mathoverflow382559.mathoverflow_382559"
+      module: "Mathoverflow382559"
+      status: "proved"
+      note: "Exhibits in the symmetric braided fusion category Rep_C(K32) of rank 20 a connected, separable, Azumaya algebra object X of exact Morita order 2 admitting no Morita-equivalent Y (separable or not) simultaneously connected and isomorphic to Y^{op}, together with a separable anti-automorphic representative Z ~_M X of sharp minimum unit multiplicity 2."
+    - source: "Theorem 1.1(2) (paper/mathoverflow_382559.tex); nondegenerate non-symmetric modular resolution in rank-352 Z(Vec_{K32})"
+      lean: "Mathoverflow382559.modular_mathoverflow_382559"
+      module: "Mathoverflow382559"
+      status: "proved"
+      note: "Exhibits in the nondegenerate non-symmetric Drinfeld center Z(Vec_{K32}) of rank 352 a connected, separable, Azumaya algebra object X of exact Morita order 2 admitting no Morita-equivalent Y (separable or not) simultaneously connected and isomorphic to either Y^{op} or Y^{revOp}, with sharp minimum unit multiplicity 2 attained by a separable representative isomorphic to both Z^{op} and Z^{revOp}."
+    - source: "Theorem 1.3 (paper/mathoverflow_382559.tex); uniform all-centralizer strengthening on K512 and abelian centralizer contrast on K32"
+      lean: "Mathoverflow382559.k512_uniform_centralizer_strengthening"
+      module: "Mathoverflow382559"
+      status: "proved"
+      note: "Proves on K512 (|K512| = 512) that the central involution lies in [C_{K512}(g), C_{K512}(g)] for all 512 elements g, obstructing twisted self-duality and coboundary splitting on every centralizer as well as connected (reverse-)antiautomorphicity in Z(Vec_{K512}), contrasted with an order-16 abelian centralizer H_0 = C_{K32}(g_0) carrying a twisted self-dual irreducible beta_2|_{H_0}-representation."
+    - source: "Theorem 1.2(1) and Proposition 3.1 (paper/mathoverflow_382559.tex); twisted Frobenius-Schur dichotomy and connected anti-automorphicity criterion in Rep_C(G)"
+      lean: "Mathoverflow382559.rep_connected_antiautomorphic_iff"
+      module: "Mathoverflow382559"
+      status: "proved"
+      note: "Proves for every finite group G that Rep_C(G) has rank |Cl(G)|, that an irreducible sign-cocycle representation is twisted self-dual iff it carries a nondegenerate signed twisted bilinear form, and that [End_C(R)] admits a connected anti-automorphic representative iff some irreducible beta-representation is twisted self-dual."
+    - source: "Theorem 1.2(2) (paper/mathoverflow_382559.tex); general central-commutator obstruction in Rep_C(G) and Z(Vec_G)"
+      lean: "Mathoverflow382559.central_commutator_obstruction"
+      module: "Mathoverflow382559"
+      status: "proved"
+      note: "Proves that a beta-regular central commutator c in Z(G) cap [G, G] with c^k = 1 for even k and prod_{j < k} beta(c, c^j) = -1 forces beta to have exact order 2 and blocks connected anti-automorphicity of [End_C(R)] in Rep_C(G), and also blocks both Y^{op} and Y^{revOp} with 2 <= unitMultiplicity in Z(Vec_G) whenever [G, G] <= <c>."
+    - source: "Theorem 1.4 (paper/mathoverflow_382559.tex); infinite Heisenberg family parity dichotomy for K(k) of order 4 k^3 (k >= 1)"
+      lean: "Mathoverflow382559.heisenberg_family_parity_dichotomy"
+      module: "Mathoverflow382559"
+      status: "proved"
+      note: "Proves across all k >= 1 that K(k) has order 4 k^3 with non-coboundary sign 2-cocycle beta_k, giving an obstructed order-2 Morita class of sharp minimum unit multiplicity 2 in both Rep_C(K(k)) and Z(Vec_{K(k)}) for all even k and a connected separable Azumaya (reverse-)antiautomorphic order-2 class from a 2-dimensional orthogonal Pauli representation for all odd k."
+    - source: "Theorem 1.5 (paper/mathoverflow_382559.tex); low-degree duality, 4-divisibility, and strict minimality of |G| = 32 across all finite groups"
+      lean: "Mathoverflow382559.sharp_order_32_minimality"
+      module: "Mathoverflow382559"
+      status: "proved"
+      note: "Proves automatic twisted self-duality for sign-cocycle representations of dimension <= 2, triviality of H^2(G, C^*)[2] when 4 does not divide |G|, existence of a connected separable Azumaya anti-automorphic representative for every two-torsion class on every finite group with |G| < 32, and failure at |K32| = 32."
+    - source: "Theorem 1.6 (paper/mathoverflow_382559.tex); automatic anti-automorphicity for finite abelian groups, pointed orthogonal reflections, and Cliff_1 in sVec_C"
+      lean: "Mathoverflow382559.automatic_antiautomorphicity_regimes"
+      module: "Mathoverflow382559"
+      status: "proved"
+      note: "Proves automatic anti-automorphicity for every connected representative of every two-torsion class in Rep_C(A) (A finite abelian), quadratic-form preservation and diagonal-gauge anti-automorphicity for every pointed connected algebra inducing an involutive Davydov-Nikshych reflection in nondegenerate Vec_A^{(1, c)}, and connected separable Azumaya (reverse-)antiautomorphicity of the order-2 Clifford class in sVec_C."

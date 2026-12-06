@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow382559.morita_monoid_and_azumaya_foundations",
+    "Mathoverflow382559.mathoverflow_382559",
+    "Mathoverflow382559.modular_mathoverflow_382559",
+    "Mathoverflow382559.k512_uniform_centralizer_strengthening",
+    "Mathoverflow382559.rep_connected_antiautomorphic_iff",
+    "Mathoverflow382559.central_commutator_obstruction",
+    "Mathoverflow382559.heisenberg_family_parity_dichotomy",
+    "Mathoverflow382559.sharp_order_32_minimality",
+    "Mathoverflow382559.automatic_antiautomorphicity_regimes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
