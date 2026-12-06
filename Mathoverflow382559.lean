@@ -2546,7 +2546,7 @@ private noncomputable def ydTensor {G : Type} [Group G] [Fintype G] (X Y : Grade
    (Fintype.sum_equiv (Equiv.mulLeft h⁻¹) _ _ fun _ => rfl).trans (bg2_o Y y)
   simp only [← tmul_sum, s, ← sum_tmul, bg2_o]
  proj_conj k a z := by
-  refine TensorProduct.induction_on z (by simp only [map_zero]) (fun x y => ?_)
+  refine TensorProduct.inductionOn z (fun x y => ?_)
    fun _ _ a b => by simp only [map_add, a, b]
   simp only [LinearMap.sum_apply, map_sum, map_tmul, X.proj_conj, Y.proj_conj]
   refine Fintype.sum_equiv ⟨fun h => k * h * k⁻¹, fun h => k⁻¹ * h * k,
@@ -2989,8 +2989,8 @@ private lemma bg2_A (A B C D : Type) [AddCommGroup A] [Module ℂ A] [AddCommGro
   TensorProduct.map (TensorProduct.assoc ℂ A B C).toLinearMap .id =
  (TensorProduct.assoc ℂ A B (TensorProduct ℂ C D)).toLinearMap ∘ₗ
   (TensorProduct.assoc ℂ (TensorProduct ℂ A B) C D).toLinearMap :=
- TensorProduct.ext' fun t _ => TensorProduct.induction_on t (by rw [zero_tmul, map_zero, map_zero])
-  (fun s _ => TensorProduct.induction_on s (by rw [zero_tmul, zero_tmul, map_zero, map_zero])
+ TensorProduct.ext' fun t _ => TensorProduct.inductionOn t
+  (fun s _ => TensorProduct.inductionOn s
    (fun _ _ => rfl) fun _ _ a b => by rw [add_tmul, add_tmul, map_add, map_add, a, b])
   fun _ _ a b => by rw [add_tmul, map_add, map_add, a, b]
 private lemma bg2_B {G : Type} [Group G] [Fintype G] {X₁ X₂ Y₁ Y₂ : GradedProjRep G (fun _ _ => 1)}
@@ -4028,8 +4028,8 @@ private noncomputable def bg3_ti {β1 v : G → G → ℂ} (h₁ :
   simp only [qp, l, cf, comp_apply, coe_mk, AddHom.coe_mk, lift.tmul, map_tmul, LinearEquiv.coe_coe,
    lid_tmul, smul_eq_mul, id_apply, hsc, ← tmul_sum, ← sum_tmul, hf t r, hf s o]
  have hφqp : l ∘ₗ qp = .id := bg3_lx fun F => ext' fun n m => by
-  have hc : ∀ z, ∑ j1, ∑ j2, cf j1 j2 z • (t j1 ⊗ₜ[ℂ] s j2) = z := fun z => z.induction_on (by simp
-   only [cf, map_zero, zero_smul, sum_const_zero])
+  have hc : ∀ z, ∑ j1, ∑ j2, cf j1 j2 z • (t j1 ⊗ₜ[ℂ] s j2) = z :=
+   fun z => TensorProduct.inductionOn z
    (fun u1 u2 => by simp only [cf, map_tmul, LinearEquiv.coe_coe, lid_tmul,
     smul_eq_mul, hsc, ← tmul_sum, ← sum_tmul, coord_apply, t.sum_repr, s.sum_repr])
    fun _ _ p q => by simp only [cf, map_add, add_smul, sum_add_distrib, p, q]
@@ -6612,7 +6612,7 @@ private noncomputable def bg5_1 : AlgObj bg5_b :=
  ⟨bg5_Z, bg5_W (X := bg5_b.tensor bg5_Z bg5_Z) (Y := bg5_Z) bg5_0 (fun t : (ℂ × ℂ) ⊗[ℂ] (ℂ × ℂ) =>
   by
    change bg5_0 (TensorProduct.map bg5_X bg5_X t) = bg5_X (bg5_0 t)
-   refine TensorProduct.induction_on t (by simp) (fun p q => Prod.ext
+   refine TensorProduct.inductionOn t (fun p q => Prod.ext
     (show p.1 * q.1 + -p.2 * -q.2 = p.1 * q.1 + p.2 * q.2 by ring)
     (show p.1 * -q.2 + -p.2 * q.1 = -(p.1 * q.2 + p.2 * q.1) by ring))
     fun _ _ a b => by simp only [map_add, a, b]),
@@ -6702,9 +6702,7 @@ private lemma bg5_2 : MoritaEquiv (tensorAlg bg5_1 bg5_1) (unitAlg bg5_b) := by
  rcases bg5_5 φ ⟨(injective_iff_surjective_of_finrank_eq_finrank
    (by rw [finrank_tensorProduct, finrank_linearMap])).2 hsj, hsj⟩
   (let PE : (ℂ × ℂ →ₗ[ℂ] ℂ × ℂ) →ₗ[ℂ] ℂ × ℂ →ₗ[ℂ] ℂ × ℂ := bg5_4.carrier.1.toProj.ρ bg5_a
-   fun t => TensorProduct.induction_on t
-    ((congrArg φ (TensorProduct.map bg5_X bg5_X).map_zero).trans (φ.map_zero.trans
-     PE.map_zero.symm))
+   fun t => TensorProduct.inductionOn t
     (fun p q => ext fun u =>
      show φ (bg5_X p ⊗ₜ[ℂ] bg5_X q) u = bg5_X (φ (p ⊗ₜ[ℂ] q) ((1 : ℂ)⁻¹ • bg5_X u)) from Prod.ext
       (by simp only [φ, lift.tmul, mk₂_apply, bg5_X, mX, mY, mZ, map_smul, map_add,
@@ -6746,7 +6744,7 @@ private lemma bg5_S : ∃ (S : BraidedFusionCat) (C : AlgObj S), S.IsSymmetric �
      (fun t : ℂ ⊗[ℂ] ℂ => by
       let p2 : ℂ ⊗[ℂ] ℂ →ₗ[ℂ] ℂ ⊗[ℂ] ℂ := (bg5_b.tensor π π).1.toProj.ρ bg5_a
       change TensorProduct.lid ℂ ℂ (p2 t) = TensorProduct.lid ℂ ℂ t
-      refine TensorProduct.induction_on t rfl (fun a b => show (-a) * (-b) = a * b by ring)
+      refine TensorProduct.inductionOn t (fun a b => show (-a) * (-b) = a * b by ring)
        fun _ _ h1 h2 => by simp only [map_add, h1, h2]),
     bg5_W (X := bg5_b.unit) (Y := bg5_b.tensor π π) (TensorProduct.lid ℂ ℂ).symm.toLinearMap
      (fun a : ℂ => show (1 : ℂ) ⊗ₜ a = (-1 : ℂ) ⊗ₜ (-a) by rw [tmul_neg, neg_tmul, neg_neg]),
@@ -6874,7 +6872,7 @@ private lemma bg5_S : ∃ (S : BraidedFusionCat) (C : AlgObj S), S.IsSymmetric �
      let Pπ : ℂ →ₗ[ℂ] ℂ := -LinearMap.id
      change τf (TensorProduct.map Pπ (K.carrier.1.toProj.ρ bg5_a) t) = K.carrier.1.toProj.ρ bg5_a
       (τf t)
-     refine TensorProduct.induction_on t (by simp) (fun z k => ?_) fun _ _ a b => by simp [a, b]
+     refine TensorProduct.inductionOn t (fun z k => ?_) fun _ _ a b => by simp [a, b]
      change (-z) • rε _ = K.carrier.1.toProj.ρ bg5_a (z • rε k); rw [map_smul, hεP, smul_neg,
       neg_smul],
     Subtype.ext (TensorProduct.ext (TensorProduct.ext' fun (z : ℂ) (k : K.carrier.1.toProj.V) =>
